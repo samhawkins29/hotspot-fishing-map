@@ -40,6 +40,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const plain = (n) => String(n).replace(/\s*\(.*\)$/, '');
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const nm = (v) => `${v < 10 ? Math.round(v * 10) / 10 : Math.round(v)} nm`;
+const MAP_KEY = 'hotspot.tripmap.v1'; // the planned trip shows on the map
 const STEP_MIN = 15;
 const TAP_PX = 30; // a finger this close to a numbered stop means that stop
 const DEFAULT_BACK = 15 * 60; // 3 PM, the float plan's default too
@@ -69,7 +70,7 @@ async function load(url, keepMs = 20 * 60e3) {
 const localIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return localIso(d); };
 
-export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, roadHTML = () => '', homeHTML = () => '', saveHTML = () => '', route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, boxLine = () => '', waterAge = () => '', heading = () => false, floatSent = () => false, whyNot = () => '', hide, show }) {
+export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, roadHTML = () => '', homeHTML = () => '', saveHTML = () => '', route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, undoLine = () => {}, openDay = () => {}, boxLine = () => '', waterAge = () => '', heading = () => false, floatSent = () => false, whyNot = () => '', hide, show }) {
   let bite = null, forecast = null, outlook = null, tides = null, wind = null;
   let rows = null, legs = null, legKey = '', plan = null, busy = false, err = '', seq = 0, note = '', computed = '', planFor = '', water = null, spotsNow = {}, changes = [], sameTrip = false, firstStay = false;
 
@@ -637,14 +638,14 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     const p = route()?.plan;
     if (!(p?.points?.length > 1)) { note = 'There is no trolling line on the map yet.'; redraw(); return; }
     const a = p.points[0], z = p.points.at(-1), old = day().spots[id];
-    day().spots[id] = { lat: a.lat, lon: a.lon, name: '', region: old?.region, shore: old?.shore, season: old?.season, score: null, auto: false, line: { nm: p.totalNm, outLat: z.lat, outLon: z.lon } };
+    day().spots[id] = { lat: a.lat, lon: a.lon, name: '', region: old?.region, shore: old?.shore, season: old?.season, score: null, auto: false, line: { nm: p.totalNm, outLat: z.lat, outLon: z.lon, pts: p.points.map((q) => [+q.lon.toFixed(5), +q.lat.toFixed(5)]) } };
     remeasure();
   }
   async function draw(id) {
     note = 'Drawing a trolling line…'; redraw();
     const ok = await drawLine(id, day().spots[id]);
     note = ok ? '' : 'No trolling line fits there right now. Pick another spot, or draw one from Tools.';
-    if (ok) useLine(id); else redraw();
+    if (ok) { setOnMap(true); useLine(id); } else redraw(); // on, so the switch can take the line off again
   }
   // put the map's middle on a spot of your own
   const bar = document.createElement('div');
@@ -700,41 +701,83 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       dist: (a, b) => m[a + 1][b + 1] ?? distNM(at[a + 1].lat, at[a + 1].lon, at[b + 1].lat, at[b + 1].lon),
       dockNm: dockNm(), cruiseKn: loadBoat().cruiseKn, leave: toMin(d.leave) ?? roundTo(sun.rise), back: toMin(d.back) ?? DEFAULT_BACK }, { keepFirst }).map((k) => list[k].id);
   }
-  // numbered stops on the map until the day is cleared or the pins are closed
-  function showStops() {
-    clearStops();
-    hide();
-    onStops?.();
-    const pts = plan.order.map((k, n) => ({ ...plan.list[k].s, n: n + 1, who: name(plan.list[k].id), id: plan.list[k].id })), i = start();
-    map.addSource('dayplan', { type: 'geojson', data: { type: 'FeatureCollection', features: pts.map((p) => ({ type: 'Feature', properties: { n: String(p.n), who: p.who }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })) } });
-    map.addLayer({ id: 'dayplan-dot', type: 'circle', source: 'dayplan', paint: { 'circle-radius': 14, 'circle-color': '#0b3d5c', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
-    map.addLayer({ id: 'dayplan-n', type: 'symbol', source: 'dayplan', layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 15, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': '#fff' } });
-    map.addLayer({ id: 'dayplan-who', type: 'symbol', source: 'dayplan', layout: { 'text-field': ['get', 'who'], 'text-font': ['Noto Sans Regular'], 'text-size': 15, 'text-offset': [0, 1.3], 'text-anchor': 'top' }, paint: { 'text-color': '#000', 'text-halo-color': '#fff', 'text-halo-width': 2.5 } });
-    const xs = [i.lon, ...pts.map((p) => p.lon)], ys = [i.lat, ...pts.map((p) => p.lat)];
-    map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: { top: 90, left: 70, right: 70, bottom: 220 }, maxZoom: 11, duration: 0 });
-    const say = (p) => { bar.innerHTML = `<div class="dp-pickbar"><p>${p ? `${p.n} ${esc(p.who)}: ${esc(where(p))}` : `Your day: ${esc(pts.map((q) => `${q.n} ${q.who}`).join(', '))}. Tap a number to go there.`}</p>${p ? `<button type="button" class="tp-btn tp-print" data-go="${esc(p.id)}">Go to</button>` : ''}<button type="button" class="tp-btn${p ? '' : ' tp-print'}" data-back>Back to my day</button><button type="button" class="tp-btn" data-off>Take them off</button></div>`; bar.hidden = false; };
-    shown = { pts, say };
-    say();
+  // ---- the trip on the map: one switch (Plan > My trip on the map, "See the stops on the map", "Take them off"), kept on the device ----
+  // It draws what the trip record holds, so it works before the scores load, with no signal and with a saved trip.
+  let onMap = (() => { try { return localStorage.getItem(MAP_KEY) === '1'; } catch { return false; } })();
+  let shown = null; // the stops on the map: { pts }
+  const label = (id) => { const t = getTrip(); return data().rules ? name(id) : t.fishNames?.[t.fish.indexOf(id)] || name(id); };
+  /** The stops in the order you fish them. */
+  function mapStops() {
+    const t = getTrip(), at = (id) => { const n = (t.day?.fish || []).indexOf(label(id)); return n < 0 ? 99 : n; };
+    return t.fish.filter((id) => t.day?.spots?.[id]).sort((a, b) => at(a) - at(b)).map((id, k) => ({ ...t.day.spots[id], id, n: k + 1, who: label(id) }));
+  }
+  const pt = (coordinates, properties) => ({ type: 'Feature', properties, geometry: { type: 'Point', coordinates } });
+  /** Put the map in step with the trip and the switch. */
+  function drawTrip() {
+    const pts = onMap ? mapStops() : [];
+    if (!pts.length) { clearStops(); return; }
+    const fc = { type: 'FeatureCollection', features: [
+      ...pts.map((p) => pt([p.lon, p.lat], { n: String(p.n), who: p.who })),
+      ...pts.filter((p) => p.line?.pts?.length > 1).map((p) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: p.line.pts } }))] };
+    const src = map.getSource('dayplan');
+    if (src) src.setData(fc);
+    else if (!map.getStyle()?.layers) { map.once('load', drawTrip); return; } // the app is still opening
+    else {
+      const isPt = ['==', ['geometry-type'], 'Point'], isLine = ['==', ['geometry-type'], 'LineString'], round = { 'line-join': 'round', 'line-cap': 'round' };
+      map.addSource('dayplan', { type: 'geojson', data: fc });
+      map.addLayer({ id: 'dayplan-line-casing', type: 'line', source: 'dayplan', filter: isLine, layout: round, paint: { 'line-color': '#fff', 'line-width': 8 } });
+      map.addLayer({ id: 'dayplan-line', type: 'line', source: 'dayplan', filter: isLine, layout: round, paint: { 'line-color': '#0b3d5c', 'line-width': 4 } });
+      map.addLayer({ id: 'dayplan-dot', type: 'circle', source: 'dayplan', filter: isPt, paint: { 'circle-radius': 14, 'circle-color': '#0b3d5c', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
+      map.addLayer({ id: 'dayplan-n', type: 'symbol', source: 'dayplan', filter: isPt, layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 15, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': '#fff' } });
+      map.addLayer({ id: 'dayplan-who', type: 'symbol', source: 'dayplan', filter: isPt, layout: { 'text-field': ['get', 'who'], 'text-font': ['Noto Sans Regular'], 'text-size': 15, 'text-offset': [0, 1.3], 'text-anchor': 'top' }, paint: { 'text-color': '#000', 'text-halo-color': '#fff', 'text-halo-width': 2.5 } });
+    }
+    shown = { pts };
+  }
+  function clearStops() {
+    shown = null;
+    for (const l of ['dayplan-who', 'dayplan-n', 'dayplan-dot', 'dayplan-line', 'dayplan-line-casing']) if (map.getLayer(l)) map.removeLayer(l);
+    if (map.getSource('dayplan')) map.removeSource('dayplan');
+  }
+  /** The switch. Off also puts back what drawing a trolling line turned on (js/app.js); the trip itself is never touched. */
+  function setOnMap(on) {
+    onMap = on;
+    try { if (on) localStorage.setItem(MAP_KEY, '1'); else localStorage.removeItem(MAP_KEY); } catch { /* storage blocked */ }
+    drawTrip();
+    if (!on) { if (!picking()) bar.hidden = true; undoLine(); }
+    document.dispatchEvent(new CustomEvent('tripmap'));
+  }
+  const picking = () => !bar.hidden && !!bar.querySelector('.dp-cross');
+  function say(p) {
+    bar.innerHTML = `<div class="dp-pickbar"><p>${p ? `${p.n} ${esc(p.who)}: ${esc(where(p))}` : `Your day: ${esc(shown.pts.map((q) => `${q.n} ${q.who}`).join(', '))}. Tap a number to go there.`}</p>${p ? `<button type="button" class="tp-btn tp-print" data-go="${esc(p.id)}">Go to</button>` : ''}<button type="button" class="tp-btn${p ? '' : ' tp-print'}" data-back>Back to my day</button><button type="button" class="tp-btn" data-off>Take them off</button></div>`;
+    bar.hidden = false;
     bar.onclick = (e) => {
       const go = e.target.closest('[data-go]');
       if (go) goStop(go.dataset.go);
-      else if (e.target.closest('[data-back]')) { bar.hidden = true; clearStops(); show(); } else if (e.target.closest('[data-off]')) { bar.hidden = true; clearStops(); }
+      else if (e.target.closest('[data-back]')) { bar.hidden = true; openDay(); } else if (e.target.closest('[data-off]')) setOnMap(false);
     };
   }
+  /** Turn the trip on and go to it. A map already on every stop stays where it is, unless always. */
+  function showStops(always = true) {
+    hide();
+    setOnMap(true);
+    if (!shown) return;
+    onStops?.();
+    const i = start(), all = [i, ...shown.pts], box = map.getContainer(), pad = { top: 90, left: 70, right: 70, bottom: 220 };
+    const inView = all.every((p) => { const q = map.project([p.lon, p.lat]); return q.x > pad.left && q.x < box.clientWidth - pad.right && q.y > pad.top && q.y < box.clientHeight - pad.bottom; });
+    const xs = all.map((p) => p.lon), ys = all.map((p) => p.lat);
+    if (always || !inView) map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: pad, maxZoom: 11, duration: 0 });
+    say();
+  }
   /** A tap on the map: on a numbered stop, its own spot and a Go to, never a card for wherever the finger landed. */
-  function tapStop(pt) {
-    if (!shown) return false;
-    const near = shown.pts.map((p) => { const q = map.project([p.lon, p.lat]); return { p, d: Math.hypot(q.x - pt.x, q.y - pt.y) }; }).sort((a, b) => a.d - b.d)[0];
+  function tapStop(at) {
+    if (!shown || picking()) return false;
+    const near = shown.pts.map((p) => { const q = map.project([p.lon, p.lat]); return { p, d: Math.hypot(q.x - at.x, q.y - at.y) }; }).sort((a, b) => a.d - b.d)[0];
     if (near.d > TAP_PX) { bar.hidden = true; return false; } // another spot: its card needs the room; the numbers stay
-    shown.say(near.p);
+    say(near.p);
     return true;
   }
-  let shown = null; // the stops on the map
-  function clearStops() {
-    shown = null;
-    for (const l of ['dayplan-who', 'dayplan-n', 'dayplan-dot']) if (map.getLayer(l)) map.removeLayer(l);
-    if (map.getSource('dayplan')) map.removeSource('dayplan');
-  }
+  // a menu or another screen opens from the bar at the side: this one gives it the room
+  document.addEventListener('pointerdown', (e) => { if (!bar.hidden && !picking() && e.target.closest('#rail')) bar.hidden = true; });
 
   return {
     compute, fitFish, following, keepLook, lookKey,
@@ -747,11 +790,14 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       if (t.look?.key === now.key) return { items: compareTrip(t.look, now, { name }) };
       return { items: now.level === 'stay' ? [STAY] : [], look: { ...now, spots: {}, keep: {} } }; // never looked at, or your boat changed: start here
     },
- tapStop, dayHTML, boatHTML, click, change: changeEv, runHTML, shortRunHTML, wrongFor, inlet, fromName, limitNm, limitIsRun: pickLimits, portName: () => plain(inlet().name),
+ tapStop, drawTrip, dayHTML, boatHTML, click, change: changeEv, runHTML, shortRunHTML, wrongFor, inlet, fromName, limitNm, limitIsRun: pickLimits, portName: () => plain(inlet().name),
     setNote(s) { note = s; },
     /** Trip prep was opened: put the map bar away. */
-    opened() { bar.hidden = true; clearStops(); },
-    reset() { seq++; rows = plan = legs = null; legKey = computed = note = err = ''; busy = false; clearStops(); },
+    opened() { bar.hidden = true; },
+    /** Plan > My trip on the map. any: there is a trip with stops to show. */
+    onMap: { get on() { return onMap && !!mapStops().length; }, get any() { return !!mapStops().length; }, show: () => showStops(false), hide: () => setOnMap(false),
+      forget() { onMap = false; try { localStorage.removeItem(MAP_KEY); } catch { /* storage blocked */ } } },
+    reset() { seq++; rows = plan = legs = null; legKey = computed = note = err = ''; busy = false; },
     get ready() { return computed === `${spotKey()}|${getTrip().fish.join(',')}`; },
     get plan() { return plan; },
     /** When and where the boat leaves the dock, for the drive there (js/drive.js). */

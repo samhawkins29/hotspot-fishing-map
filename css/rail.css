@@ -53,7 +53,7 @@ body {
 /* Me menu open: the button turns accent, so flip the avatar circle (accent-fg disc, accent figure) instead of
    leaving a light disc under a light figure (white on white in Day) */
 .rail-btn[aria-expanded="true"] .rail-avatar, .rail-btn[aria-pressed="true"] .rail-avatar { background: var(--rail-active-fg); color: var(--rail-active-bg); }
-#btn-tools.has-on::before { top: 6px; right: 10px; }
+:is(#btn-plan, #btn-tools).has-on::before { top: 6px; right: 10px; }
 
 /* ---- Top left: where the trip starts (js/leaving.js) ---- */
 .from-btn {

@@ -305,6 +305,9 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   const planner = initDayPlan({ map, hotspots, keepOn, isOpen, roadHTML: road.outHTML, homeHTML: road.homeHTML, whyNot: (id) => noPlan(id)?.text || '', saveHTML: keepHTML, floatSent: () => !!readyState().floatSent, ...hooks, getTrip: () => trip, change: save, redraw: () => { if (!sheet.hidden) render(); }, data: () => ({ kb, rules, rundown }), boxLine: (id) => { const b = box(); return b ? boxLine(b.rows.find((x) => x.id === id), b.crew) : ''; },
     hide: () => { sheet.hidden = true; }, show: () => { sheet.hidden = false; render(); } });
 
+  if (!saved) planner.onMap.forget(); // that day is over: a new one starts on a clear map
+  planner.drawTrip();
+
   /** Seasons, gear and rules follow the water off the inlet you leave from. */
   function setFrom(id) {
     const p = pickedPlace();
@@ -325,6 +328,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     const rec = { date: trip.date, region: trip.region, regionName: reg?.name || STATES[trip.region]?.name || trip.region, fish: trip.fish, auto: trip.auto, goal: trip.goal, crew: loadCrew(), picked: trip.picked, fishNames: names, kind: trip.kind, sizes: trip.sizes || {}, day: trip.day, drive: trip.drive, plan: trip.plan, look: trip.look, swapped: trip.swapped, saved: new Date().toISOString() };
     try { localStorage.setItem(TRIP_KEY, JSON.stringify(rec)); localStorage.setItem(SIZES_KEY, JSON.stringify(trip.sizes || {})); } catch { /* storage blocked */ }
     keepLookSaved();
+    planner.drawTrip(); // the stops on the map follow every change
     document.dispatchEvent(new CustomEvent('tripprep', { detail: rec }));
   }
 
@@ -776,6 +780,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       trip = { ...t, date: t.date >= iso(new Date()) ? t.date : tomorrow(), sizes: { ...loadSizes(), ...(t.sizes || {}) }, auto: false };
       if (t.crew) saveCrew(t.crew); // the same people as last time
       if (trip.day?.from) sharing(() => (trip.day.place ? pickPlace(trip.day.place) : pickInlet(trip.day.from)));
+      hooks.undoLine?.(); // a line drawn for the last trip
       planner.reset(); save(); go('day');
       return;
     }
@@ -799,6 +804,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     if (gd) { openGuide(gd.dataset.tpGuide); return; }
     if (e.target.closest('[data-tp-clear]')) {
       const from = trip.day?.from;
+      hooks.undoLine?.();
       trip = { date: tomorrow(), region: trip.region, fish: [], kind: trip.kind, goal: trip.goal, sizes: trip.sizes, auto: true };
       saveNote = ''; typed = {};
       if (from) setFrom(from);
@@ -912,5 +918,5 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   /** From the map's bar: the day, or the list of saved trips when it is one of those. */
   function openNews(news) { if (news.name) folds.add('saved'); open({ tab: news.name ? 'fish' : 'day' }); }
   function close() { sheet.hidden = true; }
-  return { open, close, check, openNews, tapStop: (pt) => planner.tapStop(pt), toggle() { sheet.hidden ? open() : close(); }, get trip() { return { ...trip }; }, get tab() { return tab; }, savedTrip: saved };
+  return { open, close, check, openNews, tapStop: (pt) => planner.tapStop(pt), onMap: planner.onMap, toggle() { sheet.hidden ? open() : close(); }, get trip() { return { ...trip }; }, get tab() { return tab; }, savedTrip: saved };
 }
