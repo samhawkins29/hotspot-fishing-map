@@ -231,7 +231,9 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/relief/`: built, shaded relief pictures
 - `data/contours.json`: built, depth lines
 - `data/charted-dangers.json`: built, charted wrecks, rocks, obstructions and fish havens with the least depth over them
-- `data/land.json`: built, roads and towns
+- `data/land.json`: built, roads and towns in Florida
+- `data/land-near.json`: built, the same for Georgia and Alabama, and every state line
+- `data/west/land.json`: built, the same for Mississippi, Louisiana and Texas
 - `data/water/`: built, water outline
 - `data/west/`: built, depths, depth lines, dangers, relief and water outline from Mississippi to Texas
 - `data/inshore/`: built, inshore habitat tiles
@@ -325,7 +327,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/fetch_chart_soundings.py`: chart soundings
 - `tools/fetch_relief.py`: downloads relief surveys
 - `tools/build_relief.py`: draws shaded relief
-- `tools/build_land.py`: roads and towns
+- `tools/build_land.py`: roads and towns in Florida
+- `tools/build_land_states.py`: state lines, and roads and towns from Georgia to Texas
 - `tools/water_fetch.sh`: downloads the water outline
 - `tools/build_water_mask.py`: builds it
 - `tools/build_inshore.py`: inshore tiles
@@ -440,6 +443,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `dev/contours-soundings-west.json`: the same from Mississippi to Texas
 - `dev/gulf-piers-check.mjs`: piers from Alabama to Texas: sourced, closed ones say so, nothing made for Florida
 - `dev/gulf-ports-check.mjs`: leaving from Alabama to Texas: never offered in Florida, never Florida's fish
+- `dev/land-check.mjs`: roads, towns and state lines: right places, right side, one switch
 - `dev/west-scores-check.mjs`: fish scores off Mississippi, Louisiana and Texas
 - `dev/west-check.mjs`: the Gulf west of Florida: nothing extra in Florida, everything there, no seam
 - `dev/backcheck-2026-12-19-season-changes.json`: season values changed on Dec 19

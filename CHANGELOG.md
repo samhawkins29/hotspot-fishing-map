@@ -18,7 +18,25 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** each page read twice, then all five lines checked by a separate reader, who found one to fix. Fish guide, shared tips and fish file checks, and the cards on a phone and a tablet.
 - **Not tested:** none of it on the water. The mullet line rests on one tackle shop. [Sources and limits](tools/last_howto_2026_12/README.md).
 
+## 2026-12-31
+
+### 3:42 AM — 13 more fishing piers in Mississippi, Louisiana and Texas ([#232](https://github.com/samhawkins29/hotspot-fishing-map/pull/232))
+
+- **What:** the piers we knew of but had not placed. Jim Simpson in Long Beach, Libby Milner Roland in Gulfport, six in Biloxi, the ADA pier at Grand Isle, Leeville, and three in Port Aransas. 51 in all.
+- **Also:** exact spots for Seawolf Park, Goose Island, Forrest Avenue and Grand Isle State Park. The new free 960-foot pier just before Grand Isle now has its own name and says Open. Biloxi's Lighthouse Pier says Closed.
+- **Why:** Samuel (Dec 29, voice) wants the same information in every Gulf area, and these were the gaps left in the pier list.
+- **Not tested:** no pier was called or visited. Six have only a rough place, so they get no dot. A few near Rockport and Texas City are still missing.
+
 ## 2026-12-30
+
+### 6:32 PM — State lines, and roads and towns from Georgia to Texas ([#229](https://github.com/samhawkins29/hotspot-fishing-map/pull/229))
+
+- **What:** the map now shows where one state ends and the next begins, from Georgia to Texas and down to Mexico, as a dashed line with each state's name on its own side. Interstates, US highways, state roads and town names no longer stop at
+  the Florida line: Georgia, Alabama, Mississippi, Louisiana and Texas have them too, and a search finds those towns. One switch in Maps turns all of it on or off ("Roads, towns, state lines"). Works with no signal.
+- **Why:** Samuel (Dec 30): "Add Stateline and the highways/roads to the maps". The land outside Florida was empty.
+- **Good to know:** state lines stop at the coast. They show where you are, not whose fishing rules count on the water. No local streets. Source: USGS The National Map (Census TIGER roads and outlines). Mississippi to Texas is read only
+  once you look there, so opening in Florida costs 0.15 MB more. New check: `dev/land-check.mjs`.
+- **Also:** the red snapper rings off Mississippi to Texas (#228) now have their place in the drawing order, so your boat and the route are never under them.
 
 ### 6:15 PM — Local how-to for fish that had none in the Southeast, Southwest and Big Bend ([#231](https://github.com/samhawkins29/hotspot-fishing-map/pull/231))
 
@@ -39,7 +57,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **No score, season or limit changes.** The fish picked for you are chosen the same way.
 - **Why:** Samuel (Dec 30): "We need to add all the fish to the planner. I can't do swords out of Destin."
 
-### 4:05 PM — Fishing piers from Alabama to Texas ([#227](https://github.com/samhawkins29/hotspot-fishing-map/pull/227))
+### 4:42 PM — Fishing piers from Alabama to Texas ([#227](https://github.com/samhawkins29/hotspot-fishing-map/pull/227))
 
 - **What:** Plan > Fishing piers has 38 piers, jetties and fishing bridges in Alabama, Mississippi, Louisiana and Texas. Each says if a page we read calls it open, the price when we found one, that state's license, and for Alabama and
   Mississippi what anglers catch there this month.

@@ -19,7 +19,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 ## What's in it: the core map
 
 - NOAA nautical charts (NOAA Chart Display Service, WMS) as the base map
-- Roads and towns on land (FDOT interstates, US highways, state roads and cities; USGS place names), so you can see where you are; smaller places appear as you zoom in
+- Roads, towns and state lines on land from Georgia to Texas (FDOT, USGS and Census), so you can see where you are; smaller places appear as you zoom in
 - Depth contours at 100, 200, 600, 1000 and 1500 ft, labeled
 - Live GPS position with heading (course over ground) and speed in knots
 - Tap anywhere for lat/long in degrees and decimal minutes, estimated depth, and details of the nearest reef or wreck
@@ -76,7 +76,7 @@ stay on the device and work offline. Details: [docs/VIEWS.md](docs/VIEWS.md).
 
 ## Fishing piers
 
-Plan > **Fishing piers**: every public pier, jetty and fishing bridge in Florida (640, from FWC), nearest first, and 38 from Alabama to Texas when you are over there. Each one says if it is open and
+Plan > **Fishing piers**: every public pier, jetty and fishing bridge in Florida (640, from FWC), nearest first, and 51 from Alabama to Texas when you are over there. Each one says if it is open and
 when that was checked, what it costs, what anglers catch there this month, how to fish it and the pier rules. Details: [docs/PIERS.md](docs/PIERS.md).
 
 ## Best ramp for a fish
@@ -222,6 +222,7 @@ These notes are display only. One thing does count: a rising or falling tide mov
 | `data/rigbook.json`, `data/rig-sizing.json`, `data/rig-knots.json` | Florida rigs, the swivel/crimp sizing charts and the how-to-tie knot drawings copied from Samuel's Rig Book (github.com/samhawkins29/Rig-Book) by `python3 -I tools/import_rigbook.py /path/to/Rig-Book`. Edit rigs in the Rig Book, then re-run the import |
 | `js/rig-art.js`, `css/rig-art.css`, `data/rig-parts.json` | Tappable rig drawings and the "what is it, why it's used" text for every part and knot. Checked by `node dev/rig-art-check.mjs` |
 | `data/land.json` | Roads and towns drawn on land. Built by `tools/build_land.py` from FDOT open data (interstates, US highways, state and toll roads, cities with population) and USGS GNIS place names. Re-run once or twice a year (takes about 3 minutes). |
+| `data/land-near.json`, `data/west/land.json` | State lines, and roads and towns from Georgia to Texas. Built by `tools/build_land_states.py` from USGS The National Map. Re-run once or twice a year (about 2 minutes after a 2 GB download). |
 | `data/inshore/` | Built by `tools/build_inshore.py` from FWC-FWRI Seagrass, Oyster Beds, Mangrove, Salt Marsh and Inlets and Passes open data (credit FWC-FWRI; not for navigation) and NOAA ENC Direct |
 | `data/inshore-rules.json` | Inshore habitat preferences per species (FWC, ASMFC, USFWS, UF/IFAS and angler reports) |
 | `data/sat/outlook_latest.json` (built in CI) | Wind and seas after the NWS forecast ends, to 16 days, from NOAA's GFS-Wave model, by `tools/fetch_outlook.py` (Plan > Weather and tides, More days) |

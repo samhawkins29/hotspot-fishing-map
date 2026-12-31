@@ -121,7 +121,7 @@ await Promise.all(Object.entries(sizes).map(async ([size, viewport]) => {
   const saved = () => page.evaluate(async () => { const n = []; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) if (/\/data\/(west|sat\/w)\//.test(r.url)) n.push(new URL(r.url).pathname); return [...new Set(n)]; });
   let list = [];
   for (let i = 0, last = -1; i < 25 && list.length !== last; i++) { last = list.length; await page.waitForTimeout(6000); list = await saved(); if (list.length < 100) last = -1; }
-  ok(['data/west/depth.bin', 'data/west/contours.json', 'data/west/charted-dangers.json', 'data/west/bathy/index.json', 'data/sat/w/manifest.json', 'data/sat/w/forecast_latest.json', 'data/sat/w/tides_latest.json', 'data/sat/w/sst_latest.bin'].filter((f) => existsSync(join(ROOT, f))).every((f) => list.includes(`/${f}`)), `offline: the west is saved after a look (${list.length} files)`);
+  ok(['data/west/depth.bin', 'data/west/contours.json', 'data/west/land.json', 'data/west/charted-dangers.json', 'data/west/bathy/index.json', 'data/sat/w/manifest.json', 'data/sat/w/forecast_latest.json', 'data/sat/w/tides_latest.json', 'data/sat/w/sst_latest.bin'].filter((f) => existsSync(join(ROOT, f))).every((f) => list.includes(`/${f}`)), `offline: the west is saved after a look (${list.length} files)`);
   server.close(); server.closeAllConnections();
   await page.reload(); await ready();
   await page.evaluate(() => window.hotspot.map.jumpTo({ center: [-94.6, 29.1], zoom: 9 }));
