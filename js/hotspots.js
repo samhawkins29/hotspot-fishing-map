@@ -110,6 +110,8 @@ export async function initHotspots(map, opts = {}) {
   const { values: depthData, ...depthHdr } = grid;
 
   const worker = new Worker(new URL('./hotspot-worker.js', import.meta.url), { type: 'module' });
+  // its file, or one it needs, was dropped on the way (index.html). A mistake inside the code comes with a message: opening again won't help that
+  worker.onerror = (e) => { if (!e.message) window.helperMissing?.('Hot spots'); };
   let reqSeq = 0;
   const pending = new Map();
   worker.onmessage = (e) => {
