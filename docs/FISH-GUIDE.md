@@ -91,7 +91,7 @@ In all, 89 fish and areas changed in 317 months, 38 fish. `season-before.json` h
 - **Dec 25, 2026:** seven fish were then changed again in one area each, from 2005-2025 interviews, where captains' months beat the app's ([method and test](../tools/captain_tests_2026_12/README.md#the-months-changed-samuels-pick-2026-12-25)). `apply_seasons.py` applies those last.
 - **Dec 29, 2026:** months that were hidden (under 0.4) in the Southwest and Big Bend, where anglers do catch the fish, now show as slow or better: 20 fish. Yellowtail snapper, graysby and yellowfin
   went from "not here" to "Uncommon here" in the Southwest ([list, method and what stayed hidden](../tools/sw_bigbend_2026_12/README.md)).
-- **Dec 30, 2026:** 22 local lines for fish that had none on how to catch them in the Southeast, Southwest or Big Bend. Southeast barracuda north of Miami is still a gap ([method and gaps](../tools/last_howto_2026_12/README.md)).
+- **Dec 30, 2026:** 22 local lines for fish that had none on how to catch them in the Southeast, Southwest or Big Bend, then 5 for the Space Coast and Panhandle. Southeast barracuda north of Miami is still a gap ([method and gaps](../tools/last_howto_2026_12/README.md)).
 - **Dec 29, 2026:** 19 Northeast months for six fish, from 2005-2025 interviews. Weakfish turned around: best December to March, not summer ([method and limits](../tools/northeast_2026_12/README.md)).
 - **Dec 29, 2026, Space Coast and Southeast:** 13 fish now show in months that were hidden, only where anglers caught them in both 2005-2014 and 2015-2025. Lane snapper on the Space Coast is no longer "Uncommon here"
   ([list and what stayed hidden](../tools/east_coast_2026_12/README.md)).
