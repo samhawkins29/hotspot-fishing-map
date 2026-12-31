@@ -11,7 +11,13 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-None right now.
+### Currents is easy to find ([#235](https://github.com/samhawkins29/hotspot-fishing-map/pull/235))
+
+- **What:** the Currents switch is now under Most used, in view as soon as you open Layers. It was folded away under More about the water. It still starts off.
+- **Also:** its arrows are dark blue and larger, because the small white ones got lost on the pale chart. When there is no arrow on the screen, the switch says why: the current is under 0.3 knots, or the water is under 40 feet deep.
+- **Why:** Samuel (Dec 31, voice): "We're missing it. Somehow I can't find it easily. And it should be easy to find."
+- **Tested:** the live current data for today and the next two days, off Destin, Louisiana and Mayport. Phone and tablet, Day, Night and Sunlight looks, over water temperature, and with large text.
+- **Not tested:** a real tablet or phone. How close the model is off Destin and Jacksonville is still unknown.
 
 ## 2026-12-31
 

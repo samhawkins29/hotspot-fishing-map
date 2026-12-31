@@ -2,7 +2,8 @@
 
 West of 88.5 W (Mississippi to Texas) the same tools fill a second set of files: [WEST.md](WEST.md).
 
-Two separate layers in Layers > More about the water (`js/ocean.js`), both off until switched on. Display only: they do not change hot
+Two separate layers (`js/ocean.js`), both off until switched on: **Currents** in Layers > Most used, in view as soon as Layers opens
+(Samuel, Dec 31, 2026: "it should be easy to find"), **Sea surface height** in Layers > More about the water. Display only: they do not change hot
 spot scores (Samuel's earlier call on the Gulf Stream, Dec 19, kept here).
 
 ## Where the numbers come from
@@ -15,6 +16,7 @@ sea height, satellite water temperature and temperature/salinity profiles
 - `tools/fetch_ocean.py` averages four snapshots a day (06, 12, 18, 24 UTC: about 1 AM to 7 PM Eastern) for today and
   the next two days. Averaging takes out most of the back-and-forth from tides and wind swirls.
 - Blank on purpose: currents in under 40 ft, sea height in under 100 ft, arrows under 0.3 kt. These cut-offs are our own estimates.
+  Off Destin the current is often that weak, so when a screen has no arrows the switch says why (`noArrows()`).
 - Heights are inches above or below the model's level surface, not a difference from the long-term average, which is
   what most altimetry fishing charts show. HIGH / LOW = a peak or dip with a closed 4-inch line around at least 500 square nm.
 - The files stay up to date for three days without signal; after that the panel and the tap card say "out of date".

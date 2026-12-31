@@ -30,6 +30,17 @@ export function dayChoices(items, today) {
   return (items || []).slice(-1).map((i) => ({ ...i, old: true, label: fmtDay(i.date) }));
 }
 
+/**
+ * Why a switched-on Currents layer shows no arrow on this screen, or '' when it does show one.
+ * box: [west, south, east, north]; zoom: the map's, which decides how thinned out the arrows are.
+ */
+export function noArrows(features, box, zoom) {
+  const here = features.filter(({ geometry: { coordinates: [x, y] } }) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]);
+  if (here.some((f) => f.properties.z <= Math.floor(zoom))) return '';
+  return here.length ? '<strong>Weak current here.</strong> Zoom in to see its arrows.'
+    : `<strong>No arrows here:</strong> the current is under ${SLACK_KT} kt, or the water is under 40 ft deep. Look farther offshore.`;
+}
+
 /** Nearest cell with data to lon/lat, or -1. */
 function cellAt(g, data, lon, lat) {
   const x = Math.round((lon - g.west) / (g.east - g.west) * (g.width - 1));
@@ -72,16 +83,18 @@ export function arrowFeatures(d) {
   return out;
 }
 
-// White arrows with a dark edge read on every base map, the water temp colors and all three looks; longer = faster.
-const SIZES = [[0, 22], [1, 34], [2, 46], [3, 58]]; // from this many knots, shaft length in px at 2x
+// Dark blue arrows with a white edge: white ones got lost on the pale chart. The edge keeps them readable on the photo map,
+// the water temp colors and the night look; longer = faster.
+const ARROW = '#12337f';
+const SIZES = [[0, 30], [1, 42], [2, 54], [3, 66]]; // from this many knots, shaft length in px at 2x
 function arrowImage(len) {
   const w = 40, h = len + 14, c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
   const path = () => { g.beginPath(); g.moveTo(w / 2, h - 7); g.lineTo(w / 2, 8); g.moveTo(w / 2 - 10, 18); g.lineTo(w / 2, 7); g.lineTo(w / 2 + 10, 18); };
   g.lineJoin = 'round'; g.lineCap = 'round';
-  path(); g.strokeStyle = CASING; g.lineWidth = 10; g.stroke();
-  path(); g.strokeStyle = '#ffffff'; g.lineWidth = 4.5; g.stroke();
+  path(); g.strokeStyle = '#ffffff'; g.lineWidth = 11; g.stroke();
+  path(); g.strokeStyle = ARROW; g.lineWidth = 6; g.stroke();
   return g.getImageData(0, 0, w, h);
 }
 
@@ -93,6 +106,7 @@ export function initOcean(map, opts = {}) {
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
   let date = null; // picked day, shared by both layers so they always match; not saved, so the app opens on today
   let manifest = null;
+  let arrows = []; // the ones on the map
   const L = {
     currents: { product: 'currents', label: 'Currents', layers: [['cur-arrow', 'icon-opacity', 1], ['cur-arrow', 'text-opacity', 1]] },
     height: { product: 'height', label: 'Sea surface height', layers: [['ssh-casing', 'line-opacity', 0.55], ['ssh-line', 'line-opacity', 1], ['ssh-label', 'text-opacity', 1], ['ssh-center', 'text-opacity', 1]] },
@@ -146,7 +160,8 @@ export function initOcean(map, opts = {}) {
       ensureLayers(l);
       if (l.drawn !== l.data) {
         l.drawn = l.data;
-        map.getSource(l.id).setData({ type: 'FeatureCollection', features: l.id === 'currents' ? arrowFeatures(l.data) : l.data.features });
+        if (l.id === 'currents') arrows = arrowFeatures(l.data);
+        map.getSource(l.id).setData({ type: 'FeatureCollection', features: l.id === 'currents' ? arrows : l.data.features });
       }
     }
     for (const [id, prop, f] of l.layers) {
@@ -158,13 +173,24 @@ export function initOcean(map, opts = {}) {
     if (l.id === 'currents') opts.onShow?.(shown());
   }
   const shown = () => !!(L.currents.on && L.currents.data);
+  // slack water draws nothing, which looks like a broken switch: say so under it
+  function emptyNote() {
+    if (!shown()) return '';
+    const b = map.getBounds(), t = noArrows(arrows, [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], map.getZoom());
+    return t && `<p class="oc-from oc-none" role="status">${t}</p>`;
+  }
+  map.on('moveend', () => {
+    if (!shown()) return;
+    const el = L.currents.el, now = emptyNote();
+    if ((el.querySelector('.oc-none')?.outerHTML || '') !== now) controls(L.currents);
+  });
 
   function controls(l) {
     l.el.hidden = !l.on;
     const it = current(l), p = product(l);
     if (!it) { l.el.innerHTML = '<p class="oc-from">No data yet. It loads when you have signal.</p>'; return; }
     const d = days(l);
-    l.el.innerHTML = (d.length > 1 ? `<div class="sp-seg" role="radiogroup" aria-label="${esc(l.label)} day">${d.map((x) =>
+    l.el.innerHTML = (l.id === 'currents' ? emptyNote() : '') + (d.length > 1 ? `<div class="sp-seg" role="radiogroup" aria-label="${esc(l.label)} day">${d.map((x) =>
       `<button type="button" class="sp-seg-btn" role="radio" data-date="${esc(x.date)}" aria-checked="${x.date === it.date}">${esc(x.label)}</button>`).join('')}</div>` : '')
       + (l.failed ? '<p class="oc-from"><strong>Could not load this day.</strong> Try again with signal.</p>'
         : it.old ? `<p class="oc-from"><strong>Out of date:</strong> this is for ${esc(fmtDay(it.date))}. Newer data loads when you have signal.</p>`
