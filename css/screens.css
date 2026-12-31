@@ -7,7 +7,7 @@
 #rail :focus-visible, .tools-menu :focus-visible { outline-offset: -3px; }
 
 /* A switch says both ways, so nobody has to guess what a plain row means */
-:is(#settings-menu, #tools-menu, #here-menu) .tm-item[aria-pressed="false"]::after {
+:is(#settings-menu, #plan-menu, #tools-menu, #here-menu) .tm-item[aria-pressed="false"]::after {
   content: 'OFF'; margin-left: auto; padding: 2px 8px; border-radius: 99px; border: var(--border-w) solid var(--border-strong);
   color: var(--text-2); font-size: .8rem; font-weight: 700;
 }

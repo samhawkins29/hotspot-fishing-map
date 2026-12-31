@@ -11,7 +11,13 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-None right now.
+### Pending merge — Turn your planned trip on and off on the map ([#236](https://github.com/samhawkins29/hotspot-fishing-map/pull/236))
+
+- **What:** a new switch in **Plan**, right under Plan my trip: **My trip on the map**. On shows your numbered stops and your trolling line. Off hides them and keeps the trip, so on again brings the same trip back. The Plan button has a dot while it is on. With nothing planned yet, the row
+  opens Plan my trip. The stops now also stay on the map while you change the trip, and after the app closes and opens again, until the day has passed.
+- **Why:** Samuel: "we need to be able to toggle the plan on and off simply in the plan button". Before, the stops could only be shown from inside the trip, and were gone when you opened it again.
+- **Good to know:** off also puts back the fish and the trolling route if the planner turned them on to draw your line. There is no line between stops, because a straight one could cross land. A trolling line drawn before this change shows its stop, not its line.
+- **Tested:** `dev/tripmap-check.mjs` at tablet, upright tablet and phone size, with saved trips, a trolling line, no trip and no signal. **Not tested:** a real tablet or a boat.
 
 ## 2026-12-31
 

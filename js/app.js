@@ -1115,6 +1115,20 @@ async function setRouteTool(on, { pickFish = true } = {}) {
   panel?.updateItem('route', { on: route.item.on });
   syncQuick();
 }
+// The same for a trolling line the day planner drew: the trip's switch puts it back, the last one first
+const TRIP_UNDO_KEY = 'hotspot.tripUndo.v1';
+let tripUndo = (() => { try { return JSON.parse(localStorage.getItem(TRIP_UNDO_KEY)) || []; } catch { return []; } })();
+function setTripUndo(list) {
+  tripUndo = list;
+  try { if (list.length) localStorage.setItem(TRIP_UNDO_KEY, JSON.stringify(list)); else localStorage.removeItem(TRIP_UNDO_KEY); } catch { /* storage blocked */ }
+}
+async function undoTripLine() {
+  const list = tripUndo;
+  if (!list.length) return;
+  if (!hotspots || !route) { setTimeout(() => { if (!tripPrep.onMap.on) undoTripLine(); }, 1000); return; } // still opening
+  setTripUndo([]);
+  for (const u of list.reverse()) await applyViewState(restoreState(u.before, u.after, viewState()), { restore: true });
+}
 // "on" but waiting for a fish counts as off here: tapping it picks wahoo and draws the line
 $('#btn-route').addEventListener('click', () => setRouteTool(!route?.showing));
 
@@ -1320,7 +1334,7 @@ function viewState() {
 async function applyViewState(v, { camera = false, restore = false } = {}) {
   if (!v) return;
   // a new view takes over: what the trolling route or a ramp pick turned on is now the view's
-  if (!restore) { setRouteUndo(null); rampUndo = null; }
+  if (!restore) { setRouteUndo(null); setTripUndo([]); rampUndo = null; }
   if (camera && v.camera?.center) map.jumpTo({ center: v.camera.center, zoom: v.camera.zoom });
   if (typeof v.overlay === 'number') settings.basemap.overlay = v.overlay;
   if (v.basemap) setBasemap(v.basemap); else syncChart();
@@ -1468,8 +1482,11 @@ const tripPrep = initTripPrep({
   onNews: (news) => onWater.opened.then(() => tripBar.show(news)), heading: () => !!onWater?.goTo.active,
   readyState: () => ({ checklist: checklist.progress, floatSent: floatPlan.sent }),
   // pick the fish on the map, go to its spot and let the route planner draw: true once a line is there
+  undoLine: undoTripLine,
+  openDay: () => openTrip({ open: () => tripPrep.open({ tab: 'day' }) }),
   async drawLine(id, spot) {
     if (!hotspots || !route) return false;
+    const was = viewState(), done = (ok) => { setTripUndo([...tripUndo, { before: was, after: viewState() }]); if (!ok) undoTripLine(); return ok; };
     map.jumpTo({ center: [spot.lon, spot.lat], zoom: 9 });
     await hotspots.setSelected([id]);
     route.item.setOn(true);
@@ -1478,9 +1495,9 @@ const tripPrep = initTripPrep({
     const t0 = Date.now(), before = route.plan;
     while (Date.now() - t0 < 12000) {
       await new Promise((r) => setTimeout(r, 300));
-      if (route.plan && route.plan !== before && route.plan.points.length > 1) return true;
+      if (route.plan && route.plan !== before && route.plan.points.length > 1) return done(true);
     }
-    return route.plan?.points.length > 1;
+    return done(route.plan?.points.length > 1);
   },
 });
 // A planned trip in the coming week changed since you last looked: one line on the map (js/tripbar.js)
@@ -1558,7 +1575,25 @@ function showPlanned(t) {
   if (el && t?.fishNames?.length) el.textContent = `${new Date(`${t.date}T12:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}: ${t.fishNames.join(', ')}`;
 }
 showPlanned(tripPrep.savedTrip);
-document.addEventListener('tripprep', (e) => showPlanned(e.detail));
+// Plan > My trip on the map: hides or shows the planned trip, and keeps the trip. With nothing planned it opens the planner.
+function syncTripMap() {
+  const b = $('#tm-tripmap'), { any, on } = tripPrep.onMap;
+  if (any) b.setAttribute('aria-pressed', String(on)); else b.removeAttribute('aria-pressed');
+  $('#tm-tripmap-hint').hidden = any;
+  $('#btn-plan').classList.toggle('has-on', on);
+  rail?.renderPins();
+}
+$('#tm-tripmap').addEventListener('click', () => {
+  const m = tripPrep.onMap;
+  if (!m.any) { openTrip(tripPrep); return; }
+  if (m.on) { m.hide(); return; }
+  closeMenus(); closeTrip(); infoTap++; togglePanel('info-sheet', false);
+  m.show();
+});
+if (!tripPrep.savedTrip) setTripUndo([]);
+syncTripMap();
+document.addEventListener('tripprep', (e) => { showPlanned(e.detail); syncTripMap(); });
+document.addEventListener('tripmap', syncTripMap);
 $('#me-install')?.addEventListener('click', () => install.open());
 
 // ---------------------------------------------------------------------------
@@ -2215,7 +2250,7 @@ function makeArrowImage() {
 // ---------------------------------------------------------------------------
 map.on('click', (e) => {
   if (measure?.isActive()) return;
-  if (tripPrep.tapStop(e.point)) return; // a numbered stop of the planned day
+  if (tripPrep.tapStop(e.point)) { infoTap++; togglePanel('info-sheet', false); return; } // a numbered stop of the planned day
   const { lng, lat } = e.lngLat;
   const pad = 22; // generous touch target
   const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];

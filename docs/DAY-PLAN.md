@@ -117,3 +117,21 @@ After a change: `python3 -I tools/grade_sources.py`, `python3 -I tools/build_slo
 **Saved trips** sit at the top of step 1. Each has a name, which you can change. A trip opened from there remembers it (`trip.plan`), so step 2 offers **Save changes** and **Save as a new trip**; nothing changes the saved one until you tap. Opening an old one
 moves it to tomorrow and works out weather, tides, rules and our own spots again; the place, fish, spots you chose, number of people, drive and stops stay. `save()` in `js/tripprep.js` lists every field a trip keeps: add new ones there.
 A planned day that has passed is saved by itself, unless it came from a saved trip or the same fish from the same place is there already.
+
+## The trip on the map
+
+Samuel (Dec 31, 2026, voice): "we need to be able to toggle the plan on and off simply in the plan button".
+
+**Plan > My trip on the map** is one switch: numbered stops in the order you fish them, and the trolling line if the day has one. The same
+switch sits behind **See the stops on the map** (My day) and **Take them off** (the bar over the map).
+
+- **Off hides, never deletes.** The trip is not touched. On again draws the same trip, and moves the map only when a stop is out of view.
+- **Off undoes only what the trip turned on.** "Draw a trolling line here" turns on a fish and the Trolling route; off puts those back
+  (`undoTripLine()` in `js/app.js`, `js/restore.js`). A route or fish you turned on yourself stays.
+- **New trips start off**, so planning never fills the map by itself. The switch is remembered (`hotspot.tripmap.v1`) until the day has passed.
+- **It draws from the saved trip record** (`drawTrip()` in `js/dayplan.js`), so it needs no signal and no scores, and it follows every change
+  and every saved trip you open. A line drawn before Dec 31, 2026 has no saved path: its stop shows, its line doesn't.
+- **There is no line between the stops.** We know the miles by water, not the path, and a straight line could cross land.
+- With nothing planned the row says "Plan a trip first" and opens Plan my trip.
+
+Check: `node dev/tripmap-check.mjs`.

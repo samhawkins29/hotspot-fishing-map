@@ -206,11 +206,11 @@ body.tap-beside #info-sheet {
 .mission { margin: 2px 6px 8px; padding: 10px 12px; font-size: .95rem; color: var(--text-2); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); }
 .mission b { display: block; font-size: 1.1rem; color: var(--text); }
 /* a dot on Tools when something in it is on */
-#btn-tools.has-on::before, #btn-settings.has-on::before {
+#btn-plan.has-on::before, #btn-tools.has-on::before, #btn-settings.has-on::before {
   content: ''; position: absolute; top: 6px; right: 6px; width: 12px; height: 12px; border-radius: 50%;
   background: var(--accent); box-shadow: 0 0 0 2px var(--surface);
 }
-#btn-tools[aria-expanded="true"].has-on::before, #btn-settings[aria-expanded="true"].has-on::before { background: var(--accent-fg); box-shadow: none; }
+#btn-plan[aria-expanded="true"].has-on::before, #btn-tools[aria-expanded="true"].has-on::before, #btn-settings[aria-expanded="true"].has-on::before { background: var(--accent-fg); box-shadow: none; }
 
 /* Safety note on open (js/safety.js) */
 .safety-wrap { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--scrim); padding: 12px; }
