@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Pending merge — Turn your planned trip on and off on the map
+### Pending merge — Turn your planned trip on and off on the map ([#236](https://github.com/samhawkins29/hotspot-fishing-map/pull/236))
 
 - **What:** a new switch in **Plan**, right under Plan my trip: **My trip on the map**. On shows your numbered stops and your trolling line. Off hides them and keeps the trip, so on again brings the same trip back. The Plan button has a dot while it is on. With nothing planned yet, the row
   opens Plan my trip. The stops now also stay on the map while you change the trip, and after the app closes and opens again, until the day has passed.
