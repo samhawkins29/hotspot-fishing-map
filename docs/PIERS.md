@@ -64,7 +64,7 @@ Juno and Sebastian. One captain's word, graded C. His prices and limits are out 
 
 ## Alabama to Texas
 
-Since 2026-12-30: 38 more (Alabama 5, Mississippi 15, Louisiana 8, Texas 10) in their own file, `data/gulf-piers.json`, built by
+Since 2026-12-30: 51 more (Alabama 5, Mississippi 23, Louisiana 10, Texas 13) in their own file, `data/gulf-piers.json`, built by
 `tools/gulf_ramps_2026_12/build_piers.py`. `joinPiers()` puts the two together. If that file fails, Florida's list still works.
 
 - **Which list you see:** the side of the Florida line that you, your picked port or the map is on. Typing a name finds both.
@@ -73,8 +73,9 @@ Since 2026-12-30: 38 more (Alabama 5, Mississippi 15, Louisiana 8, Texas 10) in 
 - **License:** the state's own line from `data/state-rules.json`, and the pier's own line when it has one. Florida's license, shark and feeding rules are left off those cards.
 - **Catches:** 15,335 anglers in Alabama and Mississippi, the same method (`catches.py FOLDER --gulf`). Tested the same way on 12 area-seasons: median rank correlation 0.91, lowest 0.77.
   NOAA's survey stopped in Louisiana after 2013 and never ran in Texas, so those cards leave it blank. No Florida number stands in.
-- **Five piers have a rough place only** (`rough`): no dot, and Drive there searches by name.
-- **Not in it:** piers we know of but could not place are listed under `gaps` in `pier_notes.json`: Jim Simpson in Long Beach, Libby Milner Roland in Gulfport, five in Biloxi, two at Grand Isle, Leeville.
+- **Where they are:** NOAA's register, else the pier drawn on NOAA's chart or in Overture Maps that fits the page's street and length. `how` in `pier_notes.json` says which, pier by pier.
+- **Six piers have a rough place only** (`rough`): no dot, and Drive there searches by name.
+- **Not in it:** piers we know of but could not place are listed under `gaps` in `pier_notes.json`, mostly around Rockport and Texas City.
 
 ## Rebuild
 
