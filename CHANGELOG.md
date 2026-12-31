@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Currents is easy to find ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+### Currents is easy to find ([#235](https://github.com/samhawkins29/hotspot-fishing-map/pull/235))
 
 - **What:** the Currents switch is now under Most used, in view as soon as you open Layers. It was folded away under More about the water. It still starts off.
 - **Also:** its arrows are dark blue and larger, because the small white ones got lost on the pale chart. When there is no arrow on the screen, the switch says why: the current is under 0.3 knots, or the water is under 40 feet deep.
