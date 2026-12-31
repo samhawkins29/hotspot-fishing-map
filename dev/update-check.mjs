@@ -40,7 +40,26 @@ const started = async (page) => {
 };
 const shells = (page) => page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('shell-')).join());
 
-let page = await ctx.newPage();
+let page;
+/** Open the app with the signal gone. When it does not come up, say what the page showed: this fails about once in 20 runs on GitHub. */
+async function opensOffline(want, what) {
+  page = await ctx.newPage();
+  const heard = [];
+  page.on('console', (m) => { if (/error|warning/.test(m.type())) heard.push(`${m.type()}: ${m.text().slice(0, 200)}`); });
+  page.on('pageerror', (e) => heard.push(`error: ${e.message} ${(e.stack || '').split('\n')[1] || ''}`));
+  page.on('requestfailed', (q) => { if (/\/(js|css|vendor)\/|\/$/.test(q.url())) heard.push(`not loaded: ${q.url()} ${q.failure()?.errorText}`); });
+  await page.goto(URL0).catch((e) => heard.push(`opening: ${e.message.split('\n')[0]}`));
+  const got = await started(page);
+  ok(got === want, what);
+  if (got === want) return;
+  heard.push(JSON.stringify(await Promise.race([new Promise((r) => setTimeout(r, 5000, 'the page does not answer')), page.evaluate(async () => {
+    const reg = await navigator.serviceWorker.getRegistration();
+    return { at: location.href, state: document.readyState, release: self.RELEASE, hotspot: !!window.hotspot, controlled: !!navigator.serviceWorker.controller, active: reg?.active?.state, waiting: reg?.waiting?.state, caches: await caches.keys(), files: performance.getEntriesByType('resource').length, webgl: !!document.createElement('canvas').getContext('webgl2'), text: document.body?.innerText.slice(0, 150) };
+  }).catch((e) => e.message)])));
+  console.log(`     ${got}\n     ${[...new Set(heard)].slice(0, 30).join('\n     ')}`);
+}
+
+page = await ctx.newPage();
 await page.goto(URL0);
 await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 60000 });
 ok(await started(page) === 1, 'release 1 opens and is saved');
@@ -63,9 +82,7 @@ ok(result === 'redundant', `an update that can't get every file is thrown away (
 
 signal = 'none';
 await page.close();
-page = await ctx.newPage();
-await page.goto(URL0).catch(() => {});
-ok(await started(page) === 1, 'with no signal after that, the app still opens, on release 1');
+await opensOffline(1, 'with no signal after that, the app still opens, on release 1');
 
 signal = 'good';
 await page.close();
@@ -87,9 +104,7 @@ ok(await shells(page) === 'shell-release-2', 'and release 1 is cleared away');
 
 signal = 'none';
 await page.close();
-page = await ctx.newPage();
-await page.goto(URL0).catch(() => {});
-ok(await started(page) === 2, 'release 2 opens with no signal');
+await opensOffline(2, 'release 2 opens with no signal');
 
 release = 3; signal = 'stall';
 await page.close();

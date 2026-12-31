@@ -11,14 +11,34 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-## 2026-12-30
+## 2026-12-31
 
-### 6:22 PM — 13 more fishing piers in Mississippi, Louisiana and Texas ([#232](https://github.com/samhawkins29/hotspot-fishing-map/pull/232))
+### 3:42 AM — 13 more fishing piers in Mississippi, Louisiana and Texas ([#232](https://github.com/samhawkins29/hotspot-fishing-map/pull/232))
 
 - **What:** the piers we knew of but had not placed. Jim Simpson in Long Beach, Libby Milner Roland in Gulfport, six in Biloxi, the ADA pier at Grand Isle, Leeville, and three in Port Aransas. 51 in all.
 - **Also:** exact spots for Seawolf Park, Goose Island, Forrest Avenue and Grand Isle State Park. The new free 960-foot pier just before Grand Isle now has its own name and says Open. Biloxi's Lighthouse Pier says Closed.
 - **Why:** Samuel (Dec 29, voice) wants the same information in every Gulf area, and these were the gaps left in the pier list.
 - **Not tested:** no pier was called or visited. Six have only a rough place, so they get no dot. A few near Rockport and Texas City are still missing.
+
+## 2026-12-30
+
+### 6:32 PM — State lines, and roads and towns from Georgia to Texas ([#229](https://github.com/samhawkins29/hotspot-fishing-map/pull/229))
+
+- **What:** the map now shows where one state ends and the next begins, from Georgia to Texas and down to Mexico, as a dashed line with each state's name on its own side. Interstates, US highways, state roads and town names no longer stop at
+  the Florida line: Georgia, Alabama, Mississippi, Louisiana and Texas have them too, and a search finds those towns. One switch in Maps turns all of it on or off ("Roads, towns, state lines"). Works with no signal.
+- **Why:** Samuel (Dec 30): "Add Stateline and the highways/roads to the maps". The land outside Florida was empty.
+- **Good to know:** state lines stop at the coast. They show where you are, not whose fishing rules count on the water. No local streets. Source: USGS The National Map (Census TIGER roads and outlines). Mississippi to Texas is read only
+  once you look there, so opening in Florida costs 0.15 MB more. New check: `dev/land-check.mjs`.
+- **Also:** the red snapper rings off Mississippi to Texas (#228) now have their place in the drawing order, so your boat and the route are never under them.
+
+### 6:15 PM — Local how-to for fish that had none in the Southeast, Southwest and Big Bend ([#231](https://github.com/samhawkins29/hotspot-fishing-map/pull/231))
+
+- **What:** 22 new lines on 17 fish cards. Examples: a trap in a sand hole for Tampa Bay pinfish, a chicken rig in 50-70 ft for lane snapper off Stuart, live crabs at the Jensen and Stuart causeways for tarpon. Each names its source.
+  One line, on big seatrout, also shows in the Keys, Southwest and Big Bend, with the captain's name and port. No score, season or depth changes.
+- **Why:** part of giving every area the same information as Jacksonville. These fish only showed general advice there.
+- **Still missing:** how to catch barracuda in the Southeast north of Miami. No good source was found, so the card says nothing local.
+- **Tested:** every page read twice, then all 22 lines checked against their pages by a separate reader, who found 9 to fix. Fish guide, shared tips and fish file checks, and the cards on a phone and a tablet.
+- **Not tested:** none of it on the water. Several sources are old (2007 to 2016). [Sources, limits and gaps](tools/last_howto_2026_12/README.md).
 
 ### 5:59 PM — Every fish in Plan my trip ([#230](https://github.com/samhawkins29/hotspot-fishing-map/pull/230))
 

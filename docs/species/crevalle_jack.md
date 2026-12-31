@@ -90,6 +90,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - SE: A big one is too strong to stop at first. Let it run and tire, then put the pressure on. ([Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-catch-big-jacks/401954) C)
+- Jan-Mar. SW: Tampa Bay's best months. Cast to the school, point the rod at the lure and reel as fast as you can. ([Gulf 2007](http://gulffishing.com/jackattack071.html) C)
 - Tip, Dec. SW: Late December: drift and jig the flats in 4-6 ft. ([Capt. David White](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) B)
 - Follow the fall mullet run and busting schools; heavy leader. ([Florida Sportsman](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
 

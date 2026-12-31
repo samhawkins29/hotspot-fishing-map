@@ -10481,6 +10481,150 @@
    "read": "yes",
    "area": "florida",
    "note": "tools/east_coast_temp_2026_12/water_temp.py. County and day, not the spot. Trips inside the inlets get the ocean's temperature, not the river's."
+  },
+  "lh_fs_se2026": {
+   "title": "Florida Sportsman: Southeast Fishing Forecast (Capt. Jonathan Earhart, Stuart)",
+   "url": "https://www.floridasportsman.com/editorial/southeast-weekend-fishing-forecast/402042",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. Weekly reports; the page changes. Report used: Sept 4-7, 2026."
+  },
+  "lh_fs_s2026": {
+   "title": "Florida Sportsman: South Florida Fishing Forecast (Capt. Alan Sherman, Miami)",
+   "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. Weekly reports; the page changes. Report used: South Bay, Sept 17-21, 2026."
+  },
+  "lh_nook_2605": {
+   "title": "Snook Nook Bait & Tackle, Stuart: May 2026 report",
+   "url": "https://snooknookfl.com/fishing-reports/may-2026-fishing-report-stuart-fl/",
+   "kind": "store",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. Size limits there were not copied."
+  },
+  "lh_nook_2607": {
+   "title": "Snook Nook Bait & Tackle, Stuart: July 2026 report",
+   "url": "https://snooknookfl.com/fishing-reports/july-2026-fishing-report-stuart-fl/",
+   "kind": "store",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026."
+  },
+  "lh_nook_2512": {
+   "title": "Snook Nook Bait & Tackle, Stuart: December 2025 report",
+   "url": "https://snooknookfl.com/fishing-reports/december-2025-fishing-report-stuart-fl/",
+   "kind": "store",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026."
+  },
+  "lh_nook_2503": {
+   "title": "Snook Nook Bait & Tackle, Stuart: March 2025 report",
+   "url": "https://snooknookfl.com/fishing-reports/march-2025-fishing-report-stuart-fl/",
+   "kind": "store",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026."
+  },
+  "lh_cfp_lionfish": {
+   "title": "Central Florida Public Media: lionfish divers off Pompano Beach, September 2024",
+   "url": "https://www.cfpublic.org/environment/2024-09-10/hunt-kill-elusive-invasive-lionfish-floridas-reef",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026."
+  },
+  "lh_franks_mullet": {
+   "title": "Fishin' Franks, Port Charlotte: mullet",
+   "url": "https://www.fishinfranks.com/fish_mullet.htm",
+   "kind": "store",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. Frank Hommema ran the shop for 35 years, says WINK News. It has closed. Undated page."
+  },
+  "lh_gcf_jacks": {
+   "title": "Gulf Coast Fisherman, winter 2007: Jack Attack (Capt. Fred Everson, Ruskin)",
+   "url": "http://gulffishing.com/jackattack071.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. He guides from Ruskin and wrote two books on Tampa Bay fishing. Old: 2007."
+  },
+  "lh_espn_goliath": {
+   "title": "ESPN Outdoors, 2009: Goliath! (guide Ryan Rowan, North Port)",
+   "url": "https://www.espn.com/outdoors/general/columns/story?columnist=sutton_keith&id=4616655",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. Old: 2009."
+  },
+  "lh_sm_goliath": {
+   "title": "Sportsman Magazine, 2016: goliath grouper in southwest Florida (Capt. Chris O'Neill)",
+   "url": "https://www.sportsman-mag.com/p/goliath-grouper-fishing-southwest-florida",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026."
+  },
+  "lh_fs_pinfish": {
+   "title": "Florida Sportsman, 2018: pinfish trap basics (Capt. Billy Miller, Tampa Bay)",
+   "url": "https://www.floridasportsman.com/editorial/pinfish-trap-basics/401079",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. He won the King of the Beach kingfish tournament, says OutdoorHub."
+  },
+  "lh_markham_2301": {
+   "title": "West Central Florida reports, January 2023 (Capt. Ray Markham)",
+   "url": "https://www.captainraymarkham.com/about1-c1yfe",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. Report used: Jan 20-22, 2023. It says silver trout."
+  },
+  "lh_nc_toney_2406": {
+   "title": "NatureCoaster: Capt. William Toney, Homosassa, June 4, 2024",
+   "url": "https://naturecoaster.com/homosassa-inshore-fishing-report-with-captain-toney-6-4-24/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. The red snapper trip was Capt. Chris Wilkens's, as Capt. Toney tells it."
+  },
+  "lh_fs_bb2026": {
+   "title": "Florida Sportsman: Big Bend forecast (Capt. William Toney, Homosassa)",
+   "url": "https://www.floridasportsman.com/editorial/big-bend-weekend-fishing-forecast/402038",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. Weekly reports; the page changes. Report used: June 25."
+  },
+  "lh_toney_months": {
+   "title": "Homosassa month by month (Capt. William Toney), June 2026",
+   "url": "https://homosassainshorefishing.com/what-fish-are-in-season-in-homosassa/",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026."
+  },
+  "lh_hoffman_pompano": {
+   "title": "Nature Coast Lady Anglers, 2014: pompano talk by Capt. Zack Hoffman, Crystal River",
+   "url": "https://www.naturecoastladyanglers.com/blog/capt-zach-hoffman-pompano",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. Limits there were not copied."
+  },
+  "lh_hag_1411": {
+   "title": "Sea Hag Marina, Steinhatchee: November 2014 report and December forecast (Capt. Rick Davidson)",
+   "url": "https://seahag.com/november-2014-fishing-report-forecast/",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026."
   }
  }
 }

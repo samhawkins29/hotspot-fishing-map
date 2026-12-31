@@ -373,7 +373,8 @@
         {"regions": ["KEYS"], "text": "Shark River: they fed as the tide slowed and turned, over low rock in 12 ft, says Florida Sportsman.", "src": ["keys_fs_goliath"]}
       ],
       "catch": [
-        {"regions": ["KEYS"], "text": "Shark River: they liked live finger mullet on a knocker rig, with a big circle hook, says Florida Sportsman.", "src": ["keys_fs_goliath"]}
+        {"regions": ["KEYS"], "text": "Shark River: they liked live finger mullet on a knocker rig, with a big circle hook, says Florida Sportsman.", "src": ["keys_fs_goliath"]},
+        {"regions": ["SW"], "text": "Old pilings near Boca Grande: a foot-long jack, or a live 15-18 in mullet. On the bite, hold on while the boat backs away. Let it go in the water.", "src": ["lh_espn_goliath", "lh_sm_goliath"]}
       ]
     },
     "red_snapper": {
@@ -461,7 +462,8 @@
         {"months": [6, 7], "regions": ["PAN"], "text": "Busy public spots: 40-50 lb fluorocarbon. Toss sardine chunks until they eat, then hide the hook in one and let it drift back.", "src": ["pan_gdo_jul3"]},
         {"months": [5, 6], "regions": ["LA"], "text": "Chum with sardines or pogies and let the bait go with the current, no tension, until you see the fish eat.", "src": ["gulf_ls_snapper"]},
         {"regions": ["PAN"], "text": "For numbers, pick tanks or wrecks over lone pyramids. Off Alabama, survey anglers caught 12 to 14 red snapper per half hour on them, against 4 on pyramids. On tanks, shallower was better.", "src": ["jaxionharm2015"]},
-        {"regions": ["PAN"], "text": "Big circle hooks skip the small stuff. In a northern Gulf test, 15/0 hooks caught red snapper about as fast as 9/0, but they were 89% of the catch, not 59%, and typically 19 in, not 17.", "src": ["patterson2012hooks"]}
+        {"regions": ["PAN"], "text": "Big circle hooks skip the small stuff. In a northern Gulf test, 15/0 hooks caught red snapper about as fast as 9/0, but they were 89% of the catch, not 59%, and typically 19 in, not 17.", "src": ["patterson2012hooks"]},
+        {"months": [6], "regions": ["BIGBEND"], "text": "A June trip 70 miles out for snapper and grouper used live pinfish, frozen threadfin and Spanish sardines, a Homosassa captain says.", "src": ["lh_nc_toney_2406"]}
       ],
       "when": [
         {"regions": ["PAN"], "text": "Start early: a crew was done by 7 a.m. on an opening day in June.", "src": ["tip:saltwater_mercs_yt_early_start_limits_by_6_30_7_am_on_opene"]},
@@ -794,7 +796,8 @@
         {"regions": ["BIGBEND"], "text": "Trout tackle: a 2 oz sinker sliding down to a circle hook, on light braid.", "src": ["swbb_snappers"]},
         {"regions": ["SW"], "text": "From about 60 ft: a live shrimp or a small piece of threadfin. When they get picky, use a smaller bait and a lighter leader.", "src": ["tip:dylan_hubbard_swbb_lanes_60_ft_small_bait", "tip:dan_medina_swbb_lanes_60_65", "swbb_hubbards"]},
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge.", "src": ["tip:joel_brandenburg_atlantic_mound_ledges"]},
-        {"regions": ["ECF"], "text": "Small 20-60 g jigs on light spinning tackle in 70-100 ft.", "src": ["tip:justin_ritchey_yt_micro_jigs_70_100"]}
+        {"regions": ["ECF"], "text": "Small 20-60 g jigs on light spinning tackle in 70-100 ft.", "src": ["tip:justin_ritchey_yt_micro_jigs_70_100"]},
+        {"months": [12, 3], "regions": ["SE"], "text": "Off Stuart: a chicken rig with bits of sardine on the reefs in 50-70 ft.", "src": ["lh_nook_2512", "lh_nook_2503"]}
       ]
     },
     "cubera_snapper": {
@@ -1016,7 +1019,8 @@
         {"text": "Drop squid, shrimp or cut bait to the bottom on a non-stainless, non-offset circle hook. Light to medium tackle is enough. A jig with a circle hook, tipped with squid, works too.", "src": ["fwc_bsb", "fwc_gear"]},
         {"text": "A Jacksonville captain did well about 11 miles out on squid and frozen sardines.", "src": ["starling2017"], "regions": ["NE"], "months": [12, 1, 2]},
         {"text": "Another uses pinfish, live or cut in chunks, and one bait can catch several.", "src": ["kell2016"], "regions": ["NE"]},
-        {"text": "In winter they are extra aggressive and may follow or hold the lead all the way up.", "src": ["fwc_bsb"], "months": [12, 1, 2, 3]}
+        {"text": "In winter they are extra aggressive and may follow or hold the lead all the way up.", "src": ["fwc_bsb"], "months": [12, 1, 2, 3]},
+        {"months": [1], "regions": ["SW"], "text": "Lower Tampa Bay: a curly tail jig tipped with shrimp over hard bottom.", "src": ["lh_markham_2301"]}
       ],
       "when": [
         {"text": "Daytime. They feed mostly in daylight.", "src": ["scdnr_bsb"]},
@@ -1324,7 +1328,8 @@
       ],
       "catch": [
         {"months": [1], "regions": ["SW"], "text": "Live shrimp on the bottom along ledges and reefs in 20-45 ft off Anna Maria.", "src": ["gap2_isl_2301"]},
-        {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge.", "src": ["tip:joel_brandenburg_atlantic_mound_ledges"]}
+        {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge.", "src": ["tip:joel_brandenburg_atlantic_mound_ledges"]},
+        {"months": [6], "regions": ["BIGBEND"], "text": "Off Homosassa: pinch the tail off a live shrimp, thread it on a 1/8 oz jighead, and fish the shallow rocks while the tide moves.", "src": ["lh_fs_bb2026"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -1573,7 +1578,8 @@
         {"regions": ["PAN"], "text": "Artificial reefs about 16 nautical miles south of Destin, in 95 to 135 ft. Counts there fell by about four fifths from 2016 to 2018, but young lionfish were already coming back.", "src": ["harris2020ulcer"]},
         {"regions": ["PAN"], "text": "Low artificial reefs. Robot cameras from Perdido Key to Cape San Blas counted about four times more lionfish on reefs under 6.5 ft tall than on taller ones. (2017)", "src": ["garner2019"]},
         {"regions": ["PAN"], "text": "Small lone reefs on sand, such as sunken chicken cages. State cameras off the Panhandle saw the most lionfish per drop there, but on only 7 drops.", "src": ["keenan2018"]},
-        {"regions": ["AL"], "text": "On artificial reefs, try the low ones. In 2017 cameras from the Alabama line to Cape San Blas counted about 4 times more lionfish on low reefs than on tall ones.", "src": ["garner2019"]}
+        {"regions": ["AL"], "text": "On artificial reefs, try the low ones. In 2017 cameras from the Alabama line to Cape San Blas counted about 4 times more lionfish on low reefs than on tall ones.", "src": ["garner2019"]},
+        {"regions": ["SE"], "text": "Off Pompano Beach, divers search rocky and coral outcrops as deep as 100 ft.", "src": ["lh_cfp_lionfish"]}
       ],
       "year": [
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE", "KEYS"], "text": "Past 60 ft: survey divers saw them on 15-24% of dives there and 2% inside 20 ft.", "src": ["ncrmp"]}
@@ -2075,7 +2081,8 @@
         {"regions": ["PAN"], "text": "A Destin-area captain's first bait is a fresh bonito strip, with 18-20 lb of drag while he waits.", "src": ["pan_gdo_sword", "pan_gdo_jul10"]},
         {"regions": ["LA"], "text": "Dead squid or eel, with the weight 100-150 ft above it. After the bite, wind hard instead of lifting the rod.", "src": ["gulf_ls_fourchon", "gulf_ls_sword"]},
         {"months": [12], "regions": ["AL"], "text": "Ignore the first taps. Wait until the line goes slack, with 18-22 lb of drag.", "src": ["gulf_gdo_dec11"]},
-        {"regions": ["ECF"], "text": "Foot-long belly strips of bonito, mahi or wahoo, 10 lb of lead and lights up the line. It can take all day to get one bite.", "src": ["ecse_montz_sword"]}
+        {"regions": ["ECF"], "text": "Foot-long belly strips of bonito, mahi or wahoo, 10 lb of lead and lights up the line. It can take all day to get one bite.", "src": ["ecse_montz_sword"]},
+        {"regions": ["SE"], "text": "Day rig off Miami: a 10-12 lb lead on 5 ft of 60 lb mono, and two strobe lights 15-25 ft above the bait.", "src": ["tip:panos_sword_day_rig"]}
       ],
       "when": [
         {"text": "By day most bites came from 10 am to 3 pm. At night, from 9 to 11 pm.", "src": ["davis2017"]},
@@ -2641,7 +2648,8 @@
         {"text": "In Texas, the ones anglers kept offshore in summer were clearly bigger than the ones kept inshore.", "src": ["getz2024"]}
       ],
       "catch": [
-        {"regions": ["SE"], "text": "A big one is too strong to stop at first. Let it run and tire, then put the pressure on.", "src": ["ecse_fs_bigjacks_2020"]}
+        {"regions": ["SE"], "text": "A big one is too strong to stop at first. Let it run and tire, then put the pressure on.", "src": ["ecse_fs_bigjacks_2020"]},
+        {"months": [1, 2, 3], "regions": ["SW"], "text": "Tampa Bay's best months. Cast to the school, point the rod at the lure and reel as fast as you can.", "src": ["lh_gcf_jacks"]}
       ]
     },
     "tripletail": {
@@ -2735,7 +2743,8 @@
         {"months": [8], "regions": ["SW"], "text": "Drift live baits over reefs and wrecks 30-35 miles offshore.", "src": ["gap2_russell_aug"]},
         {"months": [7], "regions": ["ECF"], "text": "Troll a cuda tube (surgical tubing with hooks inside) around wrecks. Pink did best in July.", "src": ["tip:hardcore_fishing_of_daytona_yt_cuda_tubes_trolled_over_wrecks_pink_in_j"]},
         {"regions": ["KEYS"], "text": "Quiet flat: leave the loud popper in the box. Crank a plug or tube lure fast across the top.", "src": ["keys_aj_cuda_rea"]},
-        {"regions": ["KEYS"], "text": "Rip a tube lure fast past them on 12-20 lb braid, says Anglers Journal.", "src": ["keys_aj_cuda_rea"]}
+        {"regions": ["KEYS"], "text": "Rip a tube lure fast past them on 12-20 lb braid, says Anglers Journal.", "src": ["keys_aj_cuda_rea"]},
+        {"months": [9], "regions": ["MIAMI"], "text": "South Biscayne Bay: flashy lures on the flats take big ones.", "src": ["lh_fs_s2026"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -3283,7 +3292,9 @@
         {"regions": ["AL", "MS", "LA", "TX"], "text": "For bull reds try live croaker. On longlines at the Mobile Bay and Mississippi Sound inlets it caught almost twice as many as dead mackerel.", "src": ["hightower_sedar49rd02"]},
         {"months": [12, 1, 2], "regions": ["ECF"], "text": "Cold front and low water: find the school and let a soft plastic shrimp or crab lie still. It won at Titusville in February 2020.", "src": ["ecse_ifa_titusville_2020"]},
         {"regions": ["KEYS"], "text": "A small jig tipped with shrimp, dropped in the holes in the grass.", "src": ["keys_sws_florida_bay_klein"]},
-        {"months": [1], "regions": ["KEYS"], "text": "Pitch a live shrimp or pilchard to the shoreline on 20 lb braid and 30 lb leader, an Islamorada guide says.", "src": ["keys_sfm_year"]}
+        {"months": [1], "regions": ["KEYS"], "text": "Pitch a live shrimp or pilchard to the shoreline on 20 lb braid and 30 lb leader, an Islamorada guide says.", "src": ["keys_sfm_year"]},
+        {"months": [5], "regions": ["SE"], "text": "Fort Pierce: a soft shrimp or small paddle tail along the mangrove edges of the spoil islands.", "src": ["lh_nook_2605"]},
+        {"months": [9], "regions": ["SE"], "text": "Treasure Coast: live mullet at points, bends and structure where the current runs.", "src": ["lh_fs_se2026"]}
       ],
       "when": [
         {"months": [8], "regions": ["NE"], "text": "The incoming tide.", "src": ["tip:cockerham_summer_reds_incoming"]},
@@ -3397,7 +3408,8 @@
         {"months": [12, 1, 2], "regions": ["LA"], "text": "A shrimp left on the bottom, moved about an inch every 5 to 10 seconds.", "src": ["gulf_ls_grandisle"]},
         {"months": [7], "regions": ["AL"], "text": "Light current: free-line a live croaker. Stronger current: a live shrimp under a slip cork.", "src": ["gulf_gdo_jul17"]},
         {"months": [6], "regions": ["MS"], "text": "Ship Island rock piles and wrecks: a live croaker on a Carolina rig with 3 ft of leader.", "src": ["gulf_ms_snapper"]},
-        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "A 1/8-3/8 oz jig head with shrimp, low and slow.", "src": ["keys_kw_bellinger_backcountry"]}
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "A 1/8-3/8 oz jig head with shrimp, low and slow.", "src": ["keys_kw_bellinger_backcountry"]},
+        {"months": [4, 5, 6], "regions": ["SE"], "text": "For a big one: a large topwater plug over grass with sandy potholes, 1½ to 3 ft deep.", "src": ["tip:ed_zyak_atl_trout_big_mid_april_june"]}
       ],
       "when": [
         {"months": [7, 8, 9, 10, 11], "regions": ["BIGBEND"], "text": "The outgoing tide, over rock and grass in 3-6 ft.", "src": ["tip:william_toney_trout_rock_grass_jighead"]},
@@ -3489,7 +3501,9 @@
         {"months": [5], "regions": ["KEYS"], "text": "Pinfish around Key West, blue crab at Bahia Honda.", "src": ["tip:jamie_connell_tarpon_baits_keywest_bahia"]},
         {"months": [9], "regions": ["SW"], "text": "Threadfin herring, live mullet or ladyfish along the beach from Boca Grande to Sanibel.", "src": ["tip:greg_stamper_tarpon_boca_sanibel"]},
         {"months": [9], "regions": ["SW"], "text": "Cut blue crab or menhaden on the bottom at the Tampa Bay bridges in late September.", "src": ["tip:ray_markham_fall_tarpon_bridges"]},
-        {"months": [6, 7, 8], "regions": ["PAN"], "text": "Get ahead and let them come to you: running at them spooks them. Live bait on a 7/0 hook and 60 lb leader.", "src": ["pan_fs_tarpon", "pan_gdo_tarpon"]}
+        {"months": [6, 7, 8], "regions": ["PAN"], "text": "Get ahead and let them come to you: running at them spooks them. Live bait on a 7/0 hook and 60 lb leader.", "src": ["pan_fs_tarpon", "pan_gdo_tarpon"]},
+        {"months": [9], "regions": ["SE"], "text": "Treasure Coast: a big mullet, live or dead, on the bottom in deeper water along the channel edges.", "src": ["lh_fs_se2026"]},
+        {"months": [5, 7], "regions": ["SE"], "text": "Stuart and Jensen Beach causeways: a live crab under a small float between the bridges on the outgoing tide.", "src": ["lh_nook_2605", "lh_nook_2607"]}
       ],
       "when": [
         {"regions": ["MIAMI"], "text": "Miami: full dark and an outgoing tide, captains say.", "src": ["atl_fs_nightbeat", "atl_sf_nighttarpon"]},
@@ -3557,7 +3571,8 @@
       "catch": [
         {"regions": ["MIAMI"], "text": "Biscayne Bay: anchor on the edge of a flat with good flow and toss broken shrimp to one spot.", "src": ["tip:alan_sherman_atl_bonefish_anchor_chum_edge", "atl_fs_s2026", "atl_sws_bonefish"]},
         {"regions": ["KEYS"], "text": "Stake out where wind and current run the same way, with a live shrimp on a grass and sand edge. Let them find you.", "src": ["keys_sfm_bonefish_stanczyk"]},
-        {"regions": ["KEYS"], "text": "When it takes the shrimp, just reel. Missed? Stop: it often picks the bait up again.", "src": ["keys_sfm_bonefish_stanczyk"]}
+        {"regions": ["KEYS"], "text": "When it takes the shrimp, just reel. Missed? Stop: it often picks the bait up again.", "src": ["keys_sfm_bonefish_stanczyk"]},
+        {"months": [12], "regions": ["SE"], "text": "Stuart: anglers working pompano jigs on the Sailfish Flats pick up a few.", "src": ["lh_nook_2512"]}
       ],
       "year": [
         {"months": [11, 12, 1, 2, 3, 4, 5], "regions": ["KEYS"], "text": "Spawning peaks November to May in the Keys, from egg checks. The study thinks they leave the shallow flats to do it.", "src": ["keys_crabtree1997_bone"]}
@@ -3666,7 +3681,9 @@
         {"regions": ["PAN"], "text": "Ghost shrimp on a single drop with 20 lb leader. Check it every 15 minutes.", "src": ["pan_gdo_dec4"]},
         {"months": [10, 11], "regions": ["PAN"], "text": "In the bay and pass: hop a 3/8 oz pink and chartreuse jig about a foot off the bottom, with a small teaser fly above it.", "src": ["pan_gdo_oct30"]},
         {"regions": ["SE"], "text": "Martin County surf: a two-hook rig with small baits, such as clam strips, shrimp pieces or sand fleas.", "src": ["ecse_killer_martin_surf"]},
-        {"regions": ["KEYS"], "text": "A 1/16 oz pink feather jig with a small live shrimp, on 12 lb fluorocarbon. Most bites come as it drops.", "src": ["keys_ca_brandenburg_pompano"]}
+        {"regions": ["KEYS"], "text": "A 1/16 oz pink feather jig with a small live shrimp, on 12 lb fluorocarbon. Most bites come as it drops.", "src": ["keys_ca_brandenburg_pompano"]},
+        {"months": [3, 4], "regions": ["BIGBEND"], "text": "Off Homosassa: small jigs or sand fleas along the nearshore areas.", "src": ["lh_toney_months"]},
+        {"months": [12, 1], "regions": ["BIGBEND"], "text": "A Crystal River captain finds them by the spoil banks at the mouth of the Barge Canal. He likes a bit of shrimp on a 1/16 oz jighead, brought back fast.", "src": ["lh_hoffman_pompano"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -4075,7 +4092,9 @@
         {"text": "Mullet feed by day, most around 11 am, and little or not at all at night.", "src": ["collins1981"]}
       ],
       "catch": [
-        {"text": "On a rod: several tiny baited hooks (No. 2) under a very small cork, with pellet feed as chum. Keep the drag loose.", "src": ["fs_mullet_rod"]}
+        {"text": "On a rod: several tiny baited hooks (No. 2) under a very small cork, with pellet feed as chum. Keep the drag loose.", "src": ["fs_mullet_rod"]},
+        {"regions": ["SW"], "text": "Charlotte Harbor: 4 to 6 No. 6 gold hooks under a bobber, tipped with bits of white plastic worm or peeled shrimp. Toss balls of oats and chicken mash close by.", "src": ["lh_franks_mullet"]},
+        {"regions": ["BIGBEND"], "text": "Crystal River: up to five tiny white flies under a small float, with a split shot at the bottom.", "src": ["fs_mullet_rod"]}
       ],
       "why": [
         {"regions": ["PAN"], "text": "For bigger mullet, bay shores from Destin to Pensacola beat St. Andrew Bay: 44% of survey hauls (2021-2023) against 26% (2008-2018).", "src": ["fwc_fim"]}
@@ -4196,7 +4215,9 @@
         {"months": [6, 7, 8, 9, 10, 11], "regions": ["LA"], "text": "Louisiana anglers have caught them best from June to November (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]}
       ],
       "catch": [
-        {"months": [11, 12, 1, 2], "regions": ["PAN"], "text": "Near the bottom, day or night: shrimp, small strips of cut bait, or a grub on a jighead.", "src": ["pan_gdo_nov13", "pan_hotspots_dec17", "pan_hotspots_dec15"]}
+        {"months": [11, 12, 1, 2], "regions": ["PAN"], "text": "Near the bottom, day or night: shrimp, small strips of cut bait, or a grub on a jighead.", "src": ["pan_gdo_nov13", "pan_hotspots_dec17", "pan_hotspots_dec15"]},
+        {"months": [1], "regions": ["SW"], "text": "Tampa Bay in 10-20 ft: two curly tail jigs in tandem for \"silver trout\", which is this fish or its smaller cousin, the silver seatrout.", "src": ["lh_markham_2301"]},
+        {"months": [12], "regions": ["BIGBEND"], "text": "Off Steinhatchee: drift the humps by Little Bank and 9 Mile Bank in 4-9 ft, with a jig and soft bait or live shrimp close to the bottom.", "src": ["lh_hag_1411"]}
       ],
       "when": [
         {"months": [10, 11], "regions": ["AL", "MS", "LA", "TX"], "text": "In fall, night matters in deep water: past 120 ft trawls had sand trout on 73% of night tows and 44% of day tows. Inside 60 ft it made no difference.", "src": ["gu_seamap_trawl"]},
@@ -4374,6 +4395,9 @@
       ],
       "follows": [
         {"regions": ["PAN"], "text": "Near Pensacola, pinfish move offshore in fall to spawn; some grown fish return in winter and spring.", "src": ["hansen1970"]}
+      ],
+      "catch": [
+        {"regions": ["SW"], "text": "Set a trap in a sand hole on deep grass inside a pass. A Tampa Bay captain baits it with 2 Spanish sardines for 4 hours.", "src": ["lh_fs_pinfish"]}
       ]
     },
     "silver_perch": {
@@ -5000,6 +5024,24 @@
     "lee2019trigger": {"label": "Lee 2019", "url": "https://sedarweb.org/documents/sedar-82-rd29-a-snapshot-of-the-age-growth-and-reproductive-status-of-gray-triggerfish-balistes-capriscus-gmelin-1789-on-three-artificial-reefs-in-the-northwest-gulf-of-mexico", "grade": "B"},
     "lerner2013": {"label": "Lerner 2013", "url": "https://doi.org/10.1080/00028487.2012.720629", "grade": "A"},
     "levesque2015": {"label": "Levesque 2015", "url": "https://doi.org/10.7717/peerj.1392", "grade": "A"},
+    "lh_cfp_lionfish": {"label": "Central 2024", "url": "https://www.cfpublic.org/environment/2024-09-10/hunt-kill-elusive-invasive-lionfish-floridas-reef", "grade": "C"},
+    "lh_espn_goliath": {"label": "ESPN 2009", "url": "https://www.espn.com/outdoors/general/columns/story?columnist=sutton_keith&id=4616655", "grade": "C"},
+    "lh_franks_mullet": {"label": "Fishin'", "url": "https://www.fishinfranks.com/fish_mullet.htm", "grade": "C"},
+    "lh_fs_bb2026": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/big-bend-weekend-fishing-forecast/402038", "grade": "C"},
+    "lh_fs_pinfish": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/pinfish-trap-basics/401079", "grade": "C"},
+    "lh_fs_s2026": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "C"},
+    "lh_fs_se2026": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/southeast-weekend-fishing-forecast/402042", "grade": "C"},
+    "lh_gcf_jacks": {"label": "Gulf 2007", "url": "http://gulffishing.com/jackattack071.html", "grade": "C"},
+    "lh_hag_1411": {"label": "Sea 2014", "url": "https://seahag.com/november-2014-fishing-report-forecast/", "grade": "C"},
+    "lh_hoffman_pompano": {"label": "Nature 2014", "url": "https://www.naturecoastladyanglers.com/blog/capt-zach-hoffman-pompano", "grade": "C"},
+    "lh_markham_2301": {"label": "West 2023", "url": "https://www.captainraymarkham.com/about1-c1yfe", "grade": "C"},
+    "lh_nc_toney_2406": {"label": "NatureCoaster 2024", "url": "https://naturecoaster.com/homosassa-inshore-fishing-report-with-captain-toney-6-4-24/", "grade": "C"},
+    "lh_nook_2503": {"label": "Snook 2025", "url": "https://snooknookfl.com/fishing-reports/march-2025-fishing-report-stuart-fl/", "grade": "C"},
+    "lh_nook_2512": {"label": "Snook 2025", "url": "https://snooknookfl.com/fishing-reports/december-2025-fishing-report-stuart-fl/", "grade": "C"},
+    "lh_nook_2605": {"label": "Snook 2026", "url": "https://snooknookfl.com/fishing-reports/may-2026-fishing-report-stuart-fl/", "grade": "C"},
+    "lh_nook_2607": {"label": "Snook 2026", "url": "https://snooknookfl.com/fishing-reports/july-2026-fishing-report-stuart-fl/", "grade": "C"},
+    "lh_sm_goliath": {"label": "Sportsman 2016", "url": "https://www.sportsman-mag.com/p/goliath-grouper-fishing-southwest-florida", "grade": "C"},
+    "lh_toney_months": {"label": "Homosassa 2026", "url": "https://homosassainshorefishing.com/what-fish-are-in-season-in-homosassa/", "grade": "C"},
     "lindberg2006": {"label": "Lindberg 2006", "url": "https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059", "grade": "A"},
     "livernois2020": {"label": "Livernois 2020", "url": "https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/", "grade": "A"},
     "locascio2011": {"label": "Locascio 2011", "url": "https://consensus.app/papers/details/w:298478c1-1f19-4f4c-a755-778e8f827ebe/", "grade": "A"},
@@ -5600,6 +5642,7 @@
     "tip:ottlein_snook_palm_coast_docks": {"label": "Capt. Rob Ottlein", "url": "https://flaglerfishing.blogspot.com/2007/08/snook-season-reopens-next-saturday-sept.html", "grade": "C"},
     "tip:ottlein_snook_topwater_then_deep": {"label": "Capt. Rob Ottlein", "url": "https://flaglerfishing.blogspot.com/2007/08/snook-season-reopens-next-saturday-sept.html", "grade": "C"},
     "tip:panos_sword_day_depth": {"label": "Capt. Dean Panos", "url": "https://www.sportfishingmag.com/?p=45971", "grade": "A"},
+    "tip:panos_sword_day_rig": {"label": "Capt. Dean Panos", "url": "https://www.sportfishingmag.com/?p=45971", "grade": "C"},
     "tip:paul_dozier_pod_wahoo_winter_100_125_ft": {"label": "Capt. Paul Dozier", "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/", "grade": "B"},
     "tip:peeples_sword_control_weight": {"label": "Capt. Adam Peeples", "url": "https://www.saltwatersportsman.com/?p=69333", "grade": "C"},
     "tip:randy_keys_yt_tb_kings_big_bait": {"label": "Capt. Randy Keys", "url": "https://www.youtube.com/watch?v=aWVyUbPWDNc", "grade": "B"},

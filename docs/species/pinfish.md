@@ -70,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- SW: Set a trap in a sand hole on deep grass inside a pass. A Tampa Bay captain baits it with 2 Spanish sardines for 4 hours. ([Florida Sportsman](https://www.floridasportsman.com/editorial/pinfish-trap-basics/401079) C)
 
 ### Best light, tide and moon
 

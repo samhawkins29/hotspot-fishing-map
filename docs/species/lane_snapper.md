@@ -86,6 +86,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SW: From about 60 ft: a live shrimp or a small piece of threadfin. When they get picky, use a smaller bait and a lighter leader. ([Capt. Dylan Hubbard](https://hubbardsmarina.com/?p=21371) C; [Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C; [Hubbard's 2026](https://hubbardsmarina.com/?p=21371) C)
 - Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 - ECF: Small 20-60 g jigs on light spinning tackle in 70-100 ft. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
+- Mar, Dec. SE: Off Stuart: a chicken rig with bits of sardine on the reefs in 50-70 ft. ([Snook 2025](https://snooknookfl.com/fishing-reports/december-2025-fishing-report-stuart-fl/) C; [Snook 2025](https://snooknookfl.com/fishing-reports/march-2025-fishing-report-stuart-fl/) C)
 - Small hooks over patch reefs and hard bottom, often in the chum. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
