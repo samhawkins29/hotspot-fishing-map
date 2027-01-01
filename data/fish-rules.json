@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T18:00:20Z",
- "checked_date": "2026-12-31",
+ "generated": "2027-01-01T18:22:59Z",
+ "checked_date": "2027-01-01",
  "disclaimer": "Rules shown here are copied automatically from FWC and NOAA websites once a day and can be wrong, out of date or missing an emergency change. Always confirm in the FWC Fish Rules app, at MyFWC.com, or with NOAA Fisheries before you keep a fish. Fishing aid only; not legal advice.",
  "fish_rules_app": {
   "label": "Fish Rules app (FWC recommends it)",
@@ -131,7 +131,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "wahoo": {
@@ -164,7 +164,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "sailfish": {
@@ -200,7 +200,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "63\" lower jaw fork length",
@@ -239,7 +239,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "99\" lower jaw fork length",
@@ -278,7 +278,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "66\" lower jaw fork length",
@@ -318,7 +318,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "47\" lower jaw fork length",
@@ -353,7 +353,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "27\" curved fork length",
@@ -388,7 +388,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "27\" curved fork length",
@@ -423,7 +423,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -458,7 +458,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "School 27\" to under 47\", large school/small medium 47\" to under 73\", trophy 73\" or more",
@@ -497,7 +497,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "little_tunny": {
@@ -531,7 +531,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "king_mackerel": {
@@ -584,7 +584,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -630,7 +630,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -686,7 +686,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "cobia": {
@@ -719,7 +719,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -802,7 +802,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "crevalle_jack": {
@@ -837,7 +837,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "tripletail": {
@@ -873,7 +873,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "great_barracuda": {
@@ -930,7 +930,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "rainbow_runner": {
@@ -965,7 +965,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "blue_runner": {
@@ -1000,7 +1000,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "blacktip_shark": {
@@ -1034,7 +1034,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1072,7 +1072,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1110,7 +1110,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1148,7 +1148,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -1186,7 +1186,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -1221,7 +1221,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1256,7 +1256,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "",
@@ -1291,7 +1291,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "78\" fork length",
@@ -1326,7 +1326,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1395,13 +1395,18 @@
       "Federal: Open December 1 - 31"
      ],
      "notes": [],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates",
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-12-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "unset",
        "federal": "unset"
       }
@@ -1433,8 +1438,8 @@
      "url": "https://myfwc.com/fishing/saltwater/recreational/atlantic-red-snapper/"
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-19",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "atlantic": [
      {
@@ -1537,7 +1542,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1610,7 +1615,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1679,7 +1684,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1748,7 +1753,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1819,7 +1824,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1889,7 +1894,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1955,7 +1960,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2021,7 +2026,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2087,7 +2092,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2161,14 +2166,24 @@
      "status_federal_why": "outside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-08-02",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-01-01",
        "state": "unset",
        "federal": "unset"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2177,15 +2192,19 @@
       "also": "",
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
-      "status": "open",
-      "status_why": "outside closed dates",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-05-01",
+        "from": "2028-05-01",
         "status": "open"
        }
       ]
@@ -2201,7 +2220,7 @@
       "status_why": "NOAA says currently closed",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2028-01-01",
         "status": "unset"
        }
       ]
@@ -2271,26 +2290,31 @@
       "Special regulations apply for this species when fishing in Biscayne National Park.",
       "Special regulations apply for this species when fishing in Biscayne National Park."
      ],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates",
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "closed",
        "federal": "closed"
       },
       {
-       "from": "2027-05-01",
+       "from": "2028-05-01",
        "state": "open",
        "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-19",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "atlantic": [
      {
@@ -2298,15 +2322,19 @@
       "also": "",
       "recreational": "Georgia & Florida: January 1 - April 30 North Carolina & South Carolina: January 1 - May 31 (e)",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
-      "status": "open",
-      "status_why": "outside closed dates",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-05-01",
+        "from": "2028-05-01",
         "status": "open"
        }
       ]
@@ -2371,15 +2399,19 @@
      "notes": [],
      "status_state": "open",
      "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "outside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-07-01",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "federal": "closed"
       },
       {
-       "from": "2027-07-01",
+       "from": "2028-07-01",
        "federal": "open"
       }
      ]
@@ -2403,26 +2435,31 @@
      "notes": [
       "Special regulations apply for this species when fishing in Biscayne National Park."
      ],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates",
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "closed",
        "federal": "closed"
       },
       {
-       "from": "2027-05-01",
+       "from": "2028-05-01",
        "state": "open",
        "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-19",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "atlantic": [
      {
@@ -2430,15 +2467,19 @@
       "also": "",
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
-      "status": "open",
-      "status_why": "outside closed dates",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-05-01",
+        "from": "2028-05-01",
         "status": "open"
        }
       ]
@@ -2450,15 +2491,19 @@
       "also": "",
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
-      "status": "open",
-      "status_why": "closure starts Jan 1, 2027",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-07-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-07-01",
+        "from": "2028-07-01",
         "status": "open"
        }
       ]
@@ -2488,18 +2533,23 @@
       "Closed Jan. 1 - June 30"
      ],
      "notes": [],
-     "status_state": "open",
-     "status_state_why": "outside closed dates",
-     "status_federal": "open",
-     "status_federal_why": "outside closed dates",
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-07-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "closed",
        "federal": "closed"
       },
       {
-       "from": "2027-07-01",
+       "from": "2028-07-01",
        "state": "open",
        "federal": "open"
       }
@@ -2520,26 +2570,31 @@
       "Open May 1-Dec. 31"
      ],
      "notes": [],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates",
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "closed",
        "federal": "closed"
       },
       {
-       "from": "2027-05-01",
+       "from": "2028-05-01",
        "state": "open",
        "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-19",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "atlantic": [
      {
@@ -2547,15 +2602,19 @@
       "also": "",
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
-      "status": "open",
-      "status_why": "outside closed dates",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-05-01",
+        "from": "2028-05-01",
         "status": "open"
        }
       ]
@@ -2567,15 +2626,19 @@
       "also": "",
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
-      "status": "open",
-      "status_why": "closure starts Jan 1, 2027",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-07-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-07-01",
+        "from": "2028-07-01",
         "status": "open"
        }
       ]
@@ -2616,15 +2679,19 @@
      "notes": [],
      "status_state": "open",
      "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "outside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-07-01",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "federal": "closed"
       },
       {
-       "from": "2027-07-01",
+       "from": "2028-07-01",
        "federal": "open"
       }
      ]
@@ -2644,26 +2711,31 @@
       "Open May 1-Dec. 31"
      ],
      "notes": [],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates",
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "closed",
        "federal": "closed"
       },
       {
-       "from": "2027-05-01",
+       "from": "2028-05-01",
        "state": "open",
        "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-19",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "atlantic": [
      {
@@ -2671,15 +2743,19 @@
       "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
-      "status": "open",
-      "status_why": "outside closed dates",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-05-01",
+        "from": "2028-05-01",
         "status": "open"
        }
       ]
@@ -2691,15 +2767,19 @@
       "also": "",
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
-      "status": "open",
-      "status_why": "closure starts Jan 1, 2027",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-07-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-07-01",
+        "from": "2028-07-01",
         "status": "open"
        }
       ]
@@ -2753,26 +2833,31 @@
      "notes": [
       "Special regulations apply for these species when fishing in Biscayne National Park."
      ],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates",
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "closed",
        "federal": "closed"
       },
       {
-       "from": "2027-05-01",
+       "from": "2028-05-01",
        "state": "open",
        "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-31",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "atlantic": [
      {
@@ -2780,15 +2865,19 @@
       "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
-      "status": "open",
-      "status_why": "outside closed dates",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-05-01",
+        "from": "2028-05-01",
         "status": "open"
        }
       ]
@@ -2842,26 +2931,31 @@
      "notes": [
       "Special regulations apply for these species when fishing in Biscayne National Park."
      ],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates",
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "closed",
        "federal": "closed"
       },
       {
-       "from": "2027-05-01",
+       "from": "2028-05-01",
        "state": "open",
        "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-31",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "atlantic": [
      {
@@ -2869,15 +2963,19 @@
       "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
-      "status": "open",
-      "status_why": "outside closed dates",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-05-01",
+        "from": "2028-05-01",
         "status": "open"
        }
       ]
@@ -2942,11 +3040,21 @@
        "from": "2027-06-07",
        "state": "closed",
        "federal": "closed"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-06-07",
+       "state": "closed",
+       "federal": "closed"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2964,6 +3072,14 @@
        },
        {
         "from": "2027-07-01",
+        "status": "closed"
+       },
+       {
+        "from": "2028-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-07-01",
         "status": "closed"
        }
       ]
@@ -3041,7 +3157,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-31",
    "federal": {
     "gulf": [
@@ -3111,7 +3227,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-31",
    "federal": {
     "gulf": [
@@ -3181,7 +3297,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-31",
    "federal": {
     "gulf": [
@@ -3248,7 +3364,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-31"
   },
   "yellowmouth_grouper": {
@@ -3274,18 +3390,23 @@
       "Closed Jan. 1 - June 30"
      ],
      "notes": [],
-     "status_state": "open",
-     "status_state_why": "outside closed dates",
-     "status_federal": "open",
-     "status_federal_why": "outside closed dates",
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-07-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "closed",
        "federal": "closed"
       },
       {
-       "from": "2027-07-01",
+       "from": "2028-07-01",
        "state": "open",
        "federal": "open"
       }
@@ -3306,26 +3427,31 @@
       "Open May 1-Dec. 31"
      ],
      "notes": [],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates",
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "closed",
        "federal": "closed"
       },
       {
-       "from": "2027-05-01",
+       "from": "2028-05-01",
        "state": "open",
        "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-29",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "atlantic": [
      {
@@ -3333,15 +3459,19 @@
       "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
-      "status": "open",
-      "status_why": "outside closed dates",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-05-01",
+        "from": "2028-05-01",
         "status": "open"
        }
       ]
@@ -3353,15 +3483,19 @@
       "also": "",
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
-      "status": "open",
-      "status_why": "closure starts Jan 1, 2027",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-07-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-07-01",
+        "from": "2028-07-01",
         "status": "open"
        }
       ]
@@ -3423,26 +3557,31 @@
      "notes": [
       "Special regulations apply for these species when fishing in Biscayne National Park."
      ],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates",
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "closed",
        "federal": "closed"
       },
       {
-       "from": "2027-05-01",
+       "from": "2028-05-01",
        "state": "open",
        "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-31",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "atlantic": [
      {
@@ -3450,15 +3589,19 @@
       "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
-      "status": "open",
-      "status_why": "outside closed dates",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-05-01",
+        "from": "2028-05-01",
         "status": "open"
        }
       ]
@@ -3508,7 +3651,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-29"
   },
   "goliath_grouper": {
@@ -3547,6 +3690,14 @@
       {
        "from": "2027-06-01",
        "state": "closed"
+      },
+      {
+       "from": "2028-03-01",
+       "state": "open"
+      },
+      {
+       "from": "2028-06-01",
+       "state": "closed"
       }
      ],
      "terms": {
@@ -3555,7 +3706,7 @@
      }
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -3639,11 +3790,21 @@
        "from": "2027-05-01",
        "state": "open",
        "federal": "open"
+      },
+      {
+       "from": "2028-04-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "open",
+       "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-31",
    "federal": {
     "atlantic": [
@@ -3662,6 +3823,14 @@
        {
         "from": "2027-05-01",
         "status": "open"
+       },
+       {
+        "from": "2028-04-01",
+        "status": "closed"
+       },
+       {
+        "from": "2028-05-01",
+        "status": "open"
        }
       ]
      }
@@ -3676,7 +3845,7 @@
       "status_why": "NOAA says currently closed",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2028-01-01",
         "status": "unset"
        }
       ]
@@ -3722,7 +3891,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -3771,7 +3940,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -3809,16 +3978,11 @@
       "Open March 1-May 31 And Aug. 1 - Dec. 31."
      ],
      "notes": [],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates",
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates",
      "ahead": [
-      {
-       "from": "2027-01-01",
-       "state": "closed",
-       "federal": "closed"
-      },
       {
        "from": "2027-03-01",
        "state": "open",
@@ -3831,6 +3995,26 @@
       },
       {
        "from": "2027-08-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-06-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-08-01",
        "state": "open",
        "federal": "open"
       }
@@ -3860,8 +4044,8 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-19",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "gulf": [
      {
@@ -3869,13 +4053,9 @@
       "also": "",
       "recreational": "January 1 - end of February June 1-July 31",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
-      "status": "open",
-      "status_why": "outside closed dates",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
-       {
-        "from": "2027-01-01",
-        "status": "closed"
-       },
        {
         "from": "2027-03-01",
         "status": "open"
@@ -3886,6 +4066,22 @@
        },
        {
         "from": "2027-08-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2028-03-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-06-01",
+        "status": "closed"
+       },
+       {
+        "from": "2028-08-01",
         "status": "open"
        }
       ]
@@ -3926,7 +4122,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "hogfish": {
@@ -3989,11 +4185,21 @@
        "from": "2027-11-01",
        "state": "closed",
        "federal": "closed"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-11-01",
+       "state": "closed",
+       "federal": "closed"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -4011,6 +4217,14 @@
        },
        {
         "from": "2027-11-01",
+        "status": "closed"
+       },
+       {
+        "from": "2028-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-11-01",
         "status": "closed"
        }
       ]
@@ -4075,7 +4289,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "red_porgy": {
@@ -4135,11 +4349,21 @@
        "from": "2027-07-01",
        "state": "closed",
        "federal": "closed"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-07-01",
+       "state": "closed",
+       "federal": "closed"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -4157,6 +4381,14 @@
        },
        {
         "from": "2027-07-01",
+        "status": "closed"
+       },
+       {
+        "from": "2028-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-07-01",
         "status": "closed"
        }
       ]
@@ -4228,17 +4460,11 @@
       "Closed March 27 - Dec. 31, 2026"
      ],
      "notes": [],
-     "status_state": "closed",
-     "status_state_why": "inside closed dates",
-     "status_federal": "closed",
-     "status_federal_why": "inside closed dates",
-     "ahead": [
-      {
-       "from": "2027-01-01",
-       "state": "open",
-       "federal": "open"
-      }
-     ]
+     "status_state": "open",
+     "status_state_why": "outside closed dates",
+     "status_federal": "open",
+     "status_federal_why": "outside closed dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -4262,8 +4488,8 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-19",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "atlantic": [
      {
@@ -4344,6 +4570,16 @@
        "from": "2027-09-01",
        "state": "closed",
        "federal": "closed"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-09-01",
+       "state": "closed",
+       "federal": "closed"
       }
      ]
     },
@@ -4377,6 +4613,16 @@
        "from": "2027-09-01",
        "state": "closed",
        "federal": "closed"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-09-01",
+       "state": "closed",
+       "federal": "closed"
       }
      ]
     },
@@ -4403,7 +4649,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -4421,6 +4667,14 @@
        },
        {
         "from": "2027-09-01",
+        "status": "closed"
+       },
+       {
+        "from": "2028-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-09-01",
         "status": "closed"
        }
       ]
@@ -4480,7 +4734,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "atlantic_spadefish": {
@@ -4515,7 +4769,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "lionfish": {
@@ -4550,7 +4804,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "african_pompano": {
@@ -4587,7 +4841,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "common_snook": {
@@ -4636,6 +4890,26 @@
        "from": "2027-12-01",
        "state": "closed",
        "federal": "closed"
+      },
+      {
+       "from": "2028-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-12-01",
+       "state": "closed",
+       "federal": "closed"
       }
      ]
     },
@@ -4676,6 +4950,26 @@
       },
       {
        "from": "2027-12-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-12-01",
        "state": "closed",
        "federal": "closed"
       }
@@ -4720,6 +5014,26 @@
        "from": "2027-12-01",
        "state": "closed",
        "federal": "closed"
+      },
+      {
+       "from": "2028-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-12-01",
+       "state": "closed",
+       "federal": "closed"
       }
      ]
     },
@@ -4760,6 +5074,26 @@
       },
       {
        "from": "2027-12-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-12-01",
        "state": "closed",
        "federal": "closed"
       }
@@ -4804,6 +5138,26 @@
        "from": "2027-12-01",
        "state": "closed",
        "federal": "closed"
+      },
+      {
+       "from": "2028-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-10-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-12-01",
+       "state": "closed",
+       "federal": "closed"
       }
      ]
     },
@@ -4844,6 +5198,26 @@
       },
       {
        "from": "2027-12-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-10-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-12-01",
        "state": "closed",
        "federal": "closed"
       }
@@ -4890,6 +5264,26 @@
        "from": "2027-12-15",
        "state": "closed",
        "federal": "closed"
+      },
+      {
+       "from": "2028-02-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-06-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-12-15",
+       "state": "closed",
+       "federal": "closed"
       }
      ]
     },
@@ -4930,6 +5324,26 @@
       },
       {
        "from": "2027-12-15",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-02-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-06-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-12-15",
        "state": "closed",
        "federal": "closed"
       }
@@ -4974,11 +5388,31 @@
        "from": "2027-12-15",
        "state": "closed",
        "federal": "closed"
+      },
+      {
+       "from": "2028-02-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-06-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-12-15",
+       "state": "closed",
+       "federal": "closed"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "red_drum": {
@@ -5194,7 +5628,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-24"
   },
   "spotted_seatrout": {
@@ -5234,6 +5668,16 @@
       },
       {
        "from": "2027-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-02-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-03-01",
        "state": "open",
        "federal": "open"
       }
@@ -5394,18 +5838,23 @@
       "Open season: Jan. 1 – Oct. 31"
      ],
      "notes": [],
-     "status_state": "closed",
-     "status_state_why": "inside closed dates",
-     "status_federal": "closed",
-     "status_federal_why": "inside closed dates",
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-11-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-01-01",
        "state": "open",
        "federal": "open"
       },
       {
-       "from": "2027-11-01",
+       "from": "2028-11-01",
        "state": "closed",
        "federal": "closed"
       }
@@ -5433,8 +5882,8 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-19"
+   "checked": "2027-01-01",
+   "changed": "2027-01-01"
   },
   "tarpon": {
    "id": "tarpon",
@@ -5464,7 +5913,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "bonefish": {
@@ -5495,7 +5944,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "permit": {
@@ -5539,6 +5988,16 @@
        "from": "2027-08-01",
        "state": "open",
        "federal": "open"
+      },
+      {
+       "from": "2028-04-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-08-01",
+       "state": "open",
+       "federal": "open"
       }
      ]
     },
@@ -5569,7 +6028,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19",
    "notices": [
     {
@@ -5612,7 +6071,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "sheepshead": {
@@ -5649,7 +6108,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "black_drum": {
@@ -5684,7 +6143,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "southern_flounder": {
@@ -5728,11 +6187,21 @@
        "from": "2027-12-01",
        "state": "open",
        "federal": "open"
+      },
+      {
+       "from": "2028-10-15",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-12-01",
+       "state": "open",
+       "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "gulf_flounder": {
@@ -5776,11 +6245,21 @@
        "from": "2027-12-01",
        "state": "open",
        "federal": "open"
+      },
+      {
+       "from": "2028-10-15",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2028-12-01",
+       "state": "open",
+       "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "weakfish": {
@@ -5831,7 +6310,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "sand_seatrout": {
@@ -5867,7 +6346,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "southern_kingfish": {
@@ -5902,7 +6381,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "gulf_kingfish": {
@@ -5937,7 +6416,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "northern_kingfish": {
@@ -5972,7 +6451,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "ladyfish": {
@@ -6007,7 +6486,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "striped_mullet": {
@@ -6043,7 +6522,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "atlantic_croaker": {
@@ -6096,7 +6575,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "spot": {
@@ -6149,7 +6628,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-19"
   },
   "pinfish": {
@@ -6184,7 +6663,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "pigfish": {
@@ -6219,7 +6698,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "spottail_pinfish": {
@@ -6254,7 +6733,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "silver_perch": {
@@ -6289,7 +6768,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "hardhead_catfish": {
@@ -6324,7 +6803,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "gafftopsail_catfish": {
@@ -6359,7 +6838,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "sand_perch": {
@@ -6394,7 +6873,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "tomtate": {
@@ -6430,7 +6909,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "bluestriped_grunt": {
@@ -6466,7 +6945,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "french_grunt": {
@@ -6502,7 +6981,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "margate": {
@@ -6538,7 +7017,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "whitebone_porgy": {
@@ -6574,7 +7053,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "knobbed_porgy": {
@@ -6610,7 +7089,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "jolthead_porgy": {
@@ -6646,7 +7125,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "bank_sea_bass": {
@@ -6682,7 +7161,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "bar_jack": {
@@ -6718,7 +7197,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "horse_eye_jack": {
@@ -6753,7 +7232,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "schoolmaster": {
@@ -6809,7 +7288,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   },
   "graysby": {
@@ -6858,26 +7337,31 @@
      "notes": [
       "Special regulations apply for these species when fishing in Biscayne National Park."
      ],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates",
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates",
      "ahead": [
       {
-       "from": "2027-01-01",
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2028-01-01",
        "state": "closed",
        "federal": "closed"
       },
       {
-       "from": "2027-05-01",
+       "from": "2028-05-01",
        "state": "open",
        "federal": "open"
       }
      ]
     }
    ],
-   "checked": "2026-12-31",
-   "changed": "2026-12-31",
+   "checked": "2027-01-01",
+   "changed": "2027-01-01",
    "federal": {
     "atlantic": [
      {
@@ -6885,15 +7369,19 @@
       "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
-      "status": "open",
-      "status_why": "outside closed dates",
+      "status": "closed",
+      "status_why": "inside closed dates",
       "ahead": [
        {
-        "from": "2027-01-01",
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2028-01-01",
         "status": "closed"
        },
        {
-        "from": "2027-05-01",
+        "from": "2028-05-01",
         "status": "open"
        }
       ]
@@ -6932,7 +7420,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "changed": "2026-12-21"
   }
  },
@@ -7375,6 +7863,16 @@
    "source": "https://myfwc.com/fishing/saltwater/recreational/sharks/"
   },
   {
+   "species": "red_snapper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "State: Open December 1 - 31 | Federal: Open December 1 - 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/snappers/"
+  },
+  {
    "species": "gag",
    "coasts": [
     "gulf"
@@ -7397,12 +7895,202 @@
   {
    "species": "gag",
    "coasts": [
+    "atlantic"
+   ],
+   "place": "Gag",
+   "waters": "federal",
+   "season_text": "January 1 - April 30",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "gag",
+   "coasts": [
     "gulf"
    ],
    "place": "Gag",
    "waters": "federal",
    "season_text": "Jan 1 - August 31 The 2026 Season is currently CLOSED as of October 1, 2026.",
    "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
+  },
+  {
+   "species": "red_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Open May 1-Dec. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "red_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Red Grouper",
+   "waters": "federal",
+   "season_text": "Georgia & Florida: January 1 - April 30 North Carolina & South Carolina: January 1 - May 31 (e)",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "black_grouper",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "",
+   "waters": "federal",
+   "season_text": "State: Open year-round | Federal: Closed Jan. 1 - June 30",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "black_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Open May 1-Dec. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "black_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Black Grouper",
+   "waters": "federal",
+   "season_text": "January 1 - April 30",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "black_grouper",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Shallow-water grouper (other): Black Grouper , Yellowmouth Grouper , Scamp , and Yellowfin Grouper",
+   "waters": "federal",
+   "season_text": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
+  },
+  {
+   "species": "scamp",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Closed Jan. 1 - June 30",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "scamp",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Open May 1-Dec. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "scamp",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Scamp",
+   "waters": "federal",
+   "season_text": "January 1 - April 30",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "scamp",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Shallow-water grouper (other): Black Grouper , Yellowmouth Grouper , Scamp , and Yellowfin Grouper",
+   "waters": "federal",
+   "season_text": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
+  },
+  {
+   "species": "yellowfin_grouper",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "",
+   "waters": "federal",
+   "season_text": "State: Open year-round | Federal: Closed Jan. 1 - June 30",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "yellowfin_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Open May 1-Dec. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "yellowfin_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Shallow Water Grouper",
+   "waters": "federal",
+   "season_text": "January 1 - April 30",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "yellowfin_grouper",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Shallow-water grouper (other): Black Grouper , Yellowmouth Grouper , Scamp , and Yellowfin Grouper",
+   "waters": "federal",
+   "season_text": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
+  },
+  {
+   "species": "red_hind",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Open May 1-Dec. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "red_hind",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Shallow Water Grouper",
+   "waters": "federal",
+   "season_text": "January 1 - April 30",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "rock_hind",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Open May 1-Dec. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "rock_hind",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Shallow Water Grouper",
+   "waters": "federal",
+   "season_text": "January 1 - April 30",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
   },
   {
    "species": "snowy_grouper",
@@ -7443,6 +8131,66 @@
    "waters": "federal",
    "season_text": "State: Open year-round | Federal: Harvest prohibited",
    "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "yellowmouth_grouper",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Closed Jan. 1 - June 30",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "yellowmouth_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Open May 1-Dec. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "yellowmouth_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Shallow Water Grouper",
+   "waters": "federal",
+   "season_text": "January 1 - April 30",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "yellowmouth_grouper",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Shallow-water grouper (other): Black Grouper , Yellowmouth Grouper , Scamp , and Yellowfin Grouper",
+   "waters": "federal",
+   "season_text": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
+  },
+  {
+   "species": "coney",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Open May 1-Dec. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "coney",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Shallow Water Grouper",
+   "waters": "federal",
+   "season_text": "January 1 - April 30",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
   },
   {
    "species": "nassau_grouper",
@@ -7506,6 +8254,26 @@
    "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
   },
   {
+   "species": "gray_triggerfish",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Gulf State Waters",
+   "waters": "state and federal",
+   "season_text": "Open March 1-May 31 And Aug. 1 - Dec. 31.",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/triggerfish/"
+  },
+  {
+   "species": "gray_triggerfish",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Gray Triggerfish",
+   "waters": "federal",
+   "season_text": "January 1 - end of February June 1-July 31",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
+  },
+  {
    "species": "hogfish",
    "coasts": [
     "atlantic"
@@ -7544,16 +8312,6 @@
    "waters": "federal",
    "season_text": "January 1 - April 30 July 1 - December 31",
    "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
-  },
-  {
-   "species": "golden_tilefish",
-   "coasts": [
-    "atlantic"
-   ],
-   "place": "Federal - Gulf and Atlantic",
-   "waters": "state and federal",
-   "season_text": "Closed March 27 - Dec. 31, 2026",
-   "source": "https://myfwc.com/fishing/saltwater/recreational/tilefish/"
   },
   {
    "species": "blueline_tilefish",
@@ -7697,16 +8455,6 @@
    "source": "https://myfwc.com/fishing/saltwater/recreational/red-drum/"
   },
   {
-   "species": "spotted_seatrout",
-   "coasts": [
-    "atlantic"
-   ],
-   "place": "Indian River Lagoon Region",
-   "waters": "state and federal",
-   "season_text": "Closed season: November 1 – December 31 | Open season: Jan. 1 – Oct. 31",
-   "source": "https://myfwc.com/fishing/saltwater/recreational/spotted-seatrout/"
-  },
-  {
    "species": "tarpon",
    "coasts": [
     "atlantic",
@@ -7727,6 +8475,26 @@
    "waters": "state and federal",
    "season_text": "Harvest prohibited",
    "source": "https://myfwc.com/fishing/saltwater/recreational/bonefish/"
+  },
+  {
+   "species": "graysby",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Open May 1-Dec. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "graysby",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Shallow Water Grouper",
+   "waters": "federal",
+   "season_text": "January 1 - April 30",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
   }
  ],
  "problems": []
